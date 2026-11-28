@@ -282,3 +282,13 @@ body {
 @media (min-width: 900px) {
     .article-float { float: left; width: 400px; margin: 0.4rem 2.5rem 1.5rem 0; }
 }
+
+/* Inline figures (e.g. flyers) */
+.article-figure { margin: 2.2rem auto; max-width: 520px; text-align: center; }
+.article-figure img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 10px 28px rgba(45, 53, 97, 0.18); }
+.article-figure figcaption { margin-top: 0.8rem; font-size: 0.9rem; color: #888; text-align: center !important; }
+
+.vote-box { margin: 2.4rem 0 1rem; padding: 1.6rem 1.8rem; background: #fff4f8; border: 2px solid rgba(255, 107, 157, 0.35); border-radius: 16px; }
+.vote-box h2 { margin-top: 0; }
+.vote-box p { text-align: left !important; }
+.vote-box p:last-child { margin-bottom: 0; }
