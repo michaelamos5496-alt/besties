@@ -1,8 +1,12 @@
-/* Zuzu celebration: confetti + announcement card on homepage load.
-   Shows once per browser session. To retire it, remove the <script> tag from index.html. */
+/* Zuzu celebration: confetti + announcement card the first time the homepage opens
+   in a browser session. A floating confetti button then stays on the homepage (including
+   on refreshes); clicking it pops confetti again and opens Zuzu's story.
+   To retire it, remove the <script> tag from index.html. */
 (function () {
+    var STORY = 'news-zuzu-pearson-award.html';
     var KEY = 'besties-zuzu-celebration-seen';
-    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    var seen = false;
+    try { seen = !!sessionStorage.getItem(KEY); } catch (e) {}
 
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,14 +27,31 @@
         '.zc-ghost{background:#f2f2f5;color:#333}' +
         '.zc-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#333;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}' +
         '.zc-close:focus-visible,.zc-btn:focus-visible{outline:3px solid #FF6B9D;outline-offset:2px}' +
-        '.zc-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}';
+        '.zc-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}' +
+        '.zc-fab{text-decoration:none;position:fixed;right:20px;bottom:20px;z-index:1500;display:flex;align-items:center;gap:.5rem;padding:0 18px 0 6px;height:56px;border:0;border-radius:999px;background:linear-gradient(135deg,#FF6B9D 0%,#D5A6E0 100%);color:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 10px 26px rgba(255,107,157,.45);opacity:0;transform:translateY(30px) scale(.8);transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}' +
+        '.zc-fab.zc-show{opacity:1;transform:none;animation:zcFloat 2.6s ease-in-out .6s infinite}' +
+        '.zc-fab-icon{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:zcWiggle 1.8s ease-in-out infinite}' +
+        '.zc-fab:hover{box-shadow:0 14px 32px rgba(255,107,157,.6)}' +
+        '.zc-fab:focus-visible{outline:3px solid #2d3561;outline-offset:3px}' +
+        '.zc-fab.zc-pop{animation:zcPop .45s ease}' +
+        '@keyframes zcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}' +
+        '@keyframes zcWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}' +
+        '@keyframes zcPop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(.9)}}' +
+        '@media (max-width:640px){.zc-fab{right:14px;bottom:14px;padding:0 14px 0 6px;font-size:.85rem}}' +
+        '@media (prefers-reduced-motion:reduce){.zc-fab.zc-show,.zc-fab-icon{animation:none}}';
 
-    function start() {
-        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-
+    function addStyles() {
+        if (document.getElementById('zcStyles')) return;
         var style = document.createElement('style');
+        style.id = 'zcStyles';
         style.textContent = css;
         document.head.appendChild(style);
+    }
+
+    function start() {
+        addStyles();
+        if (seen) { showFab(); return; }
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
 
         var overlay = document.createElement('div');
         overlay.className = 'zc-overlay';
@@ -46,7 +67,7 @@
                     '<h2 id="zcTitle">Congratulations, Zuzu!</h2>' +
                     '<p>Our Bestie Zuzu achieved the <strong>highest mark in Ghana</strong> in the 2025/26 Pearson English Achievement Test and earned an Outstanding Pearson Learner Award!</p>' +
                     '<div class="zc-actions">' +
-                        '<a class="zc-btn zc-primary" href="news-zuzu-pearson-award.html">Read Her Story</a>' +
+                        '<a class="zc-btn zc-primary" href="' + STORY + '">Read Her Story</a>' +
                         '<button type="button" class="zc-btn zc-ghost zc-dismiss">Yay, Zuzu! 🎊</button>' +
                     '</div>' +
                 '</div>' +
@@ -54,7 +75,8 @@
         document.body.appendChild(overlay);
 
         var lastFocus = document.activeElement;
-        requestAnimationFrame(function () { overlay.classList.add('zc-show'); });
+        overlay.offsetWidth;
+        setTimeout(function () { overlay.classList.add('zc-show'); }, 30);
         var closeBtn = overlay.querySelector('.zc-close');
         setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 50);
 
@@ -66,6 +88,7 @@
             stopConfetti();
             setTimeout(function () { overlay.remove(); }, 350);
             if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            setTimeout(showFab, 500);
         }
         function onKey(e) { if (e.key === 'Escape') close(); }
         document.addEventListener('keydown', onKey);
@@ -77,8 +100,31 @@
         overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
     }
 
+    // Floating confetti button: pops confetti from itself, then opens Zuzu's story.
+    function showFab() {
+        if (document.querySelector('.zc-fab')) return;
+        var fab = document.createElement('a');
+        fab.className = 'zc-fab';
+        fab.href = STORY;
+        fab.setAttribute('aria-label', "Celebrate Zuzu and read her story");
+        fab.innerHTML = '<span class="zc-fab-icon" aria-hidden="true">🎉</span><span>Yay, Zuzu!</span>';
+        document.body.appendChild(fab);
+        fab.offsetWidth; // apply start state before animating in
+        setTimeout(function () { fab.classList.add('zc-show'); }, 30);
+        fab.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let new-tab clicks through
+            e.preventDefault();
+            fab.classList.remove('zc-show');
+            fab.classList.add('zc-pop');
+            if (reduceMotion) { location.href = STORY; return; }
+            var r = fab.getBoundingClientRect();
+            confetti(true, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+            setTimeout(function () { location.href = STORY; }, 1100);
+        });
+    }
+
     // Lightweight canvas confetti. Returns a function that stops new pieces.
-    function confetti(short) {
+    function confetti(short, origin) {
         var canvas = document.createElement('canvas');
         canvas.className = 'zc-canvas';
         document.body.appendChild(canvas);
@@ -114,8 +160,12 @@
 
         var small = W < 640;
         var n = small ? 70 : 130;
-        burst(W * 0.15, H, n, 50, small ? 16 : 22);
-        burst(W * 0.85, H, n, 50, small ? 16 : 22);
+        if (origin) {
+            burst(origin.x, origin.y, small ? 120 : 180, 140, small ? 15 : 19);
+        } else {
+            burst(W * 0.15, H, n, 50, small ? 16 : 22);
+            burst(W * 0.85, H, n, 50, small ? 16 : 22);
+        }
         if (!short) {
             setTimeout(function () { burst(W * 0.5, H, n, 70, small ? 18 : 24); }, 450);
         }
