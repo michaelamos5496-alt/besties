@@ -1757,6 +1757,13 @@ p {
 @media (max-width: 768px) {
     .happening-card { justify-content: center; text-align: center; }
     .happening-card > img { margin: 0 auto; max-width: none !important; width: 100% !important; flex: 0 0 100% !important; }
+    /* Equal-size cards: same square image frame, cards stretch to the tallest */
+    #happeningWrap { align-items: stretch !important; }
+    #happeningWrap > .happening-card { flex-direction: column; flex-wrap: nowrap !important; align-items: center; }
+    #happeningWrap .happening-text { flex: 1 1 auto !important; display: flex; flex-direction: column; align-items: center; width: 100%; }
+    #happeningWrap .happening-text > a { margin-top: auto; }
+    #happeningWrap > .happening-card > img { flex: 0 0 auto !important; }
+    .happening-card > img { aspect-ratio: 1 / 1; height: auto !important; object-fit: cover; object-position: center 25%; }
     .happening-text { text-align: center; }
     .happening-text .cd { justify-content: center; }
 }
