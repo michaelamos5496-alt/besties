@@ -1770,6 +1770,23 @@ p {
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
+/* Card hover: What's Happening slides and Latest from the Community cards */
+#happeningWrap > .happening-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+#happeningWrap > .happening-card > img { transition: transform 0.5s ease; }
+#newsSlider > a { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+#newsSlider > a img { transition: transform 0.5s ease; }
+@media (hover: hover) {
+    #happeningWrap > .happening-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(45, 53, 97, 0.14) !important; }
+    #happeningWrap > .happening-card:hover > img { transform: scale(1.03); }
+    #newsSlider > a:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(45, 53, 97, 0.16) !important; }
+    #newsSlider > a:hover img { transform: scale(1.05); }
+    #newsSlider > a:hover h3 { color: var(--besties-pink) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #happeningWrap > .happening-card, #happeningWrap > .happening-card > img, #newsSlider > a, #newsSlider > a img { transition: none; }
+    #happeningWrap > .happening-card:hover, #newsSlider > a:hover, #happeningWrap > .happening-card:hover > img, #newsSlider > a:hover img { transform: none; }
+}
+
 #splash { display: none; position: fixed; inset: 0; z-index: 99999; align-items: center; justify-content: center; flex-direction: column; background: linear-gradient(135deg, #ffeaf3 0%, #f3e4fa 100%); transition: opacity 0.9s ease, visibility 0.9s ease; }
 html.splash-on #splash { display: flex; }
 html.splash-on, html.splash-on body { overflow: hidden; }
@@ -2126,7 +2143,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         <div style="max-width: 700px; margin: 0 auto;">
             <h2 style="font-size: clamp(1.6rem, 4vw, 2.2rem); color: white; margin-bottom: 0.75rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">Join the Community</h2>
             <p style="font-size: 1rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; max-width: 520px; margin-left: auto; margin-right: auto;">No application needed — get first word on camps, events and Besties news, free, on our WhatsApp Channel.</p>
-            <a href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: #25D366; color: white; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.15);">💬 Join Our WhatsApp Community</a>
+            <a class="hover-pop" href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: #25D366; color: white; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.15);">💬 Join Our WhatsApp Community</a>
         </div>
     </section>
 
@@ -2142,7 +2159,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                     <div style="display: inline-block; background: rgba(255,107,157,0.12); color: var(--besties-pink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;">What's Happening</div>
                     <h2 style="font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">Vote for Our Founder, Aggor Yorm 🏆</h2>
                     <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 1.25rem;">Aggor Yorm, Founder of Besties and Egli Studios, has been nominated for <strong>Woman Behind the Scene of the Year</strong> at the Women&rsquo;s Choice Awards Africa 2026. In Ghana, dial <span style="font-weight: 800; color: var(--besties-pink); font-size: 1.15em;">*920*302#</span> and enter code <span style="font-weight: 800; color: var(--besties-pink); font-size: 1.15em;">6063</span>. Outside Ghana, vote at votenowglobal.com.</p>
-                    <a href="news-yorm-nomination.html" style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read More &amp; Vote</a>
+                    <a class="hover-pop" href="news-yorm-nomination.html" style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read More &amp; Vote</a>
                 </div>
             </div>
             <div class="happening-card" style="max-width: 900px; margin: 0 auto; background: white; border-radius: 20px; padding: clamp(1.75rem, 5vw, 2.75rem); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;">
@@ -2151,7 +2168,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                     <div style="display: inline-block; background: rgba(255,107,157,0.12); color: var(--besties-pink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;">What's Happening</div>
                     <h2 style="font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">Top in Ghana! Congratulations, Zuzu 🎓</h2>
                     <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 1.25rem;">Our Bestie <span style="font-weight: 800; color: var(--besties-pink); font-size: 1.15em;">Zuzu</span> has earned an Outstanding Pearson Learner Award for achieving the highest mark in Ghana in the 2025/26 Pearson English Achievement Test. Let's celebrate her!</p>
-                    <a href="news-zuzu-pearson-award.html" style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read the Story</a>
+                    <a class="hover-pop" href="news-zuzu-pearson-award.html" style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read the Story</a>
                 </div>
             </div>
         </div>
@@ -2208,7 +2225,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
             <a href="camp.html" style="flex: 0 0 auto; scroll-snap-align: start;"><img loading="lazy" decoding="async" src="gallery-images/thumbs/camp-07.webp" alt="Besties Camp moment" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px; display: block;"></a>
             <a href="camp.html" style="flex: 0 0 auto; scroll-snap-align: start;"><img loading="lazy" decoding="async" src="gallery-images/thumbs/camp-08.webp" alt="Besties Camp moment" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px; display: block;"></a>
         </div>
-        <a href="camp.html" style="display: inline-block; margin-top: 2rem; padding: 12px 32px; border: 2px solid var(--besties-pink); color: var(--besties-pink); border-radius: 6px; font-weight: 700; text-decoration: none;">See More Photos →</a>
+        <a class="hover-pop" href="camp.html" style="display: inline-block; margin-top: 2rem; padding: 12px 32px; border: 2px solid var(--besties-pink); color: var(--besties-pink); border-radius: 6px; font-weight: 700; text-decoration: none;">See More Photos →</a>
     </section>
 
     <!-- Latest from the Community -->
@@ -2275,7 +2292,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
             </div>
             <div class="pillars-dots" id="newsDots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div style="text-align: center; margin-top: 2.5rem;">
-                <a href="news.html" style="display: inline-block; padding: 12px 32px; border: 2px solid var(--besties-pink); color: var(--besties-pink); border-radius: 6px; font-weight: 700; text-decoration: none;">See All News →</a>
+                <a class="hover-pop" href="news.html" style="display: inline-block; padding: 12px 32px; border: 2px solid var(--besties-pink); color: var(--besties-pink); border-radius: 6px; font-weight: 700; text-decoration: none;">See All News →</a>
             </div>
         </div>
     </section>
@@ -2287,7 +2304,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
             <div style="flex: 1 1 360px;">
                 <h2 style="font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 1.25rem; color: var(--dark-gray); background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">How It All Started</h2>
                 <p style="font-size: 1.05rem; color: #555; line-height: 1.8; margin-bottom: 1.5rem;">Besties began with a phone call and a WhatsApp voice note between four girls that grew into a podcast, then a community, and now camps and experiences reaching girls everywhere. Hear it straight from our founder, Aggor Yorm.</p>
-                <a href="our-story.html" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read Our Story →</a>
+                <a class="hover-pop" href="our-story.html" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read Our Story →</a>
             </div>
         </div>
     </section>

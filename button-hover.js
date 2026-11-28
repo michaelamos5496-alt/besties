@@ -9,7 +9,8 @@
         '.nav-dock-apply', '.mobile-menu-item-cta', '.hero-countdown-pill',
         '.modal-btn', '.cart-fab', '.nav-back', '.co-back',
         '.co-wa-link', '.news-tab', '.filter-btn', '.episode-nav',
-        '.video-mute-btn', '.qty-btn', '.footer-social-icon', '.send'
+        '.video-mute-btn', '.qty-btn', '.footer-social-icon', '.send',
+        '.hover-pop', '.faq-toggle-btn', '.zc-btn'
     ].join(',');
     var ENTER_DURATION = 1.2;
     var EXIT_SPEED = 2.5;
