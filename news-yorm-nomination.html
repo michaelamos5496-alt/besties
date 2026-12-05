@@ -30,11 +30,24 @@
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+    <link rel="stylesheet" href="assets/site-nav.css">
 </head>
 <body>
-    <nav class="nav-bar">
-        <a href="index.html" class="nav-logo"><img src="assets/besties-logo-christmas-480.webp" alt="Besties" class="nav-logo-img"></a>
-        <a href="news.html" class="nav-back">← All news</a>
+    <nav class="nav-bar site-bar" aria-label="Main">
+        <div class="site-bar-inner">
+            <a href="index.html" class="nav-logo" aria-label="Besties home"><img src="assets/besties-logo-christmas-480.webp" alt="Besties" class="nav-logo-img"></a>
+            <div class="site-links" id="siteLinks">
+                <a href="index.html">Home</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="events.html">Events</a>
+                <a href="news.html">News</a>
+                <a href="podcast.html">Podcast</a>
+                <a href="shop-coming-soon.html">Shop</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="contact.html" class="site-contact">Contact</a>
+            </div>
+            <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="siteLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
     </nav>
 
     <header class="article-header">
@@ -105,5 +118,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="assets/animations.js"></script>
     <script src="assets/christmas.js" defer></script>
+    <script src="assets/site-nav.js" defer></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
         '.xmas-lights i::before{content:"";position:absolute;top:-3px;left:2px;width:5px;height:4px;border-radius:1px;background:#3b4a3f;}',
         '@keyframes xmasTwinkle{0%,100%{opacity:1;box-shadow:0 2px 12px 2px var(--c)}50%{opacity:.35;box-shadow:0 0 0 0 transparent}}',
         '.xmas-lights.twinkle i{animation:xmasTwinkle 1.6s ease-in-out infinite;}',
+        '.xmas-lights.in-nav{top:calc(100% - 3px);left:18px;right:18px;height:30px;}',
         '.xmas-badge{position:fixed;left:16px;bottom:16px;z-index:890;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;',
         'background:linear-gradient(135deg,#e8203a 0%,#ff6b9d 100%);color:#fff;font:700 0.85rem/1 "Fredoka","Montserrat",sans-serif;letter-spacing:.02em;text-decoration:none;',
         'box-shadow:0 8px 22px rgba(232,32,58,.35);transition:transform .25s ease,box-shadow .25s ease;}',
@@ -40,7 +41,9 @@
         }
     }
     buildLights();
-    document.body.appendChild(lights);
+    var navBar = document.querySelector('.navbar .nav-dock, .site-bar-inner');
+    if (navBar) { lights.classList.add('in-nav'); navBar.appendChild(lights); }
+    else document.body.appendChild(lights);
     var rt;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildLights, 150); });
 

@@ -2014,15 +2014,104 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .hero-cta-btn-whatsapp:hover { background: #25D366; border-color: #25D366; color: #fff; box-shadow: 0 12px 26px rgba(37, 211, 102, 0.35); }
 .hero-image-bottom { margin-top: auto; padding-top: clamp(1rem, 3vw, 2.5rem); }
 @media (min-width: 769px) {
-    .hero { min-height: 100vh; padding-top: clamp(76px, 10vh, 100px); }
-    .hero-logo { width: clamp(130px, 14vw, 180px); margin-bottom: 0.4rem; }
-    .hero-subtitle { margin-bottom: 0.6rem; }
-    .hero-countdown-pill { margin-bottom: 0.7rem; gap: 10px; }
-    .cd-hero div { min-width: clamp(58px, 5vw, 74px); padding: 8px 4px; }
-    .cd-hero b { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
-    .hero-cta-btn { padding: 9px 26px; font-size: 0.9rem; }
-    .hero-image-bottom { margin-top: auto; padding-top: clamp(0.5rem, 2vh, 1.5rem); }
+    /* Desktop hero: bigger, more confident content that scales with the screen */
+    .hero { min-height: 100vh; padding-top: clamp(64px, 8vh, 96px); }
+    .hero-logo { width: clamp(180px, min(18vw, 27vh), 300px); margin-bottom: clamp(0.6rem, 1.6vh, 1.1rem); }
+    .hero-subtitle { font-size: clamp(1.05rem, min(1.55vw, 2.6vh), 1.6rem); letter-spacing: 0.22em; margin-bottom: clamp(0.9rem, 2.2vh, 1.5rem); }
+    /* Countdown as one slim festive line instead of four boxes */
+    .hero-countdown-pill { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: clamp(1.1rem, 2.8vh, 1.8rem);
+        padding: 10px 22px; border-radius: 999px; background: #fff; border: 1px solid rgba(255, 107, 157, 0.25); box-shadow: 0 8px 22px rgba(255, 107, 157, 0.12); }
+    .hero-countdown-label { font-size: clamp(0.85rem, 1.05vw, 1rem); }
+    .cd.cd-hero { gap: 12px; margin: 0; }
+    .cd-hero div { flex: none; min-width: 0; max-width: none; padding: 0; background: none; border: 0; box-shadow: none; display: flex; align-items: baseline; gap: 4px; }
+    .cd.cd-hero { gap: 16px; }
+    .cd-hero b { font-size: clamp(1.15rem, 1.5vw, 1.45rem); display: inline; }
+    .cd-hero span { font-size: clamp(0.65rem, 0.8vw, 0.78rem); }
+    .hero-ctas { gap: clamp(0.8rem, 1.2vw, 1.2rem); }
+    .hero-cta-btn { padding: clamp(12px, 1.6vh, 16px) clamp(30px, 2.8vw, 44px); font-size: clamp(0.95rem, 1.1vw, 1.1rem); }
+    .hero-image-bottom { margin-top: auto; padding-top: clamp(0.8rem, 2.5vh, 2rem); }
 }
+
+/* ===== Christmas hero backdrop (Higgsfield, Dec 2026) — remove this block in January ===== */
+.hero { background: #fdf2fa url("assets/hero-christmas-bg.webp") center top / cover no-repeat; }
+@media (max-width: 768px) { .hero { background-image: url("assets/hero-christmas-bg-mobile.webp"); } }
+/* ===== Festive frosted top bar (Dec 2026, designed from a Higgsfield board) ===== */
+.navbar { top: 0; left: 0; right: 0; transform: none; max-width: none; padding: 12px 16px 0; pointer-events: none; transition: transform 0.35s ease; }
+.navbar.hidden { transform: translateY(-150%); }
+.navbar > * { pointer-events: auto; }
+.nav-dock {
+    display: flex; position: relative; align-items: center; height: 64px; padding: 0 12px 0 18px;
+    background: rgba(255, 255, 255, 0.84); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+    border-radius: 22px; border: 1px solid rgba(255, 107, 157, 0.18); box-shadow: 0 10px 30px rgba(213, 166, 224, 0.35); white-space: nowrap;
+}
+/* snow resting on the top edge */
+.nav-dock::before {
+    content: ""; position: absolute; left: 16px; right: 16px; top: -6px; height: 13px; pointer-events: none; border-radius: 8px;
+    background:
+        radial-gradient(circle at 11px 9px, #fff 0 8px, transparent 8.5px) 0 0 / 23px 13px repeat-x,
+        radial-gradient(circle at 7px 10px, #fff 0 6px, transparent 6.5px) 12px 1px / 31px 13px repeat-x;
+    filter: drop-shadow(0 1px 1px rgba(150, 120, 180, 0.25));
+}
+/* the pine garland with pink bow, draped over the top centre of the bar */
+.nav-dock::after {
+    content: ""; position: absolute; left: 50%; top: -15px; transform: translateX(-50%);
+    width: min(340px, 46%); aspect-ratio: 900 / 106; pointer-events: none; z-index: 3;
+    background: url("assets/nav-garland.webp") center / contain no-repeat;
+    filter: drop-shadow(0 3px 4px rgba(45, 53, 97, 0.18));
+}
+.nav-dock-logo { position: relative; flex: none; width: auto; height: auto; margin-right: 14px; padding: 0; background: none; box-shadow: none; border: 0; border-radius: 0; cursor: pointer; transition: transform 0.25s ease; }
+.nav-dock-logo img { width: auto; height: 44px; display: block; }
+.nav-dock-logo:hover { transform: rotate(-3deg) scale(1.04); }
+.nav-dock-logo:focus-visible { outline: 2px solid var(--besties-pink); outline-offset: 4px; border-radius: 8px; }
+.nav-ink { position: absolute; bottom: 6px; left: 0; width: 0; height: 3px; border-radius: 3px; background: var(--besties-pink); opacity: 0; pointer-events: none; transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease; }
+@media (min-width: 1025px) {
+    .nav-dock-items { display: flex; flex: 1; min-width: 0; }
+    .nav-dock-track { position: relative; flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: clamp(0px, 0.4vw, 6px); overflow: visible; padding: 0; margin: 0; opacity: 1; transform: none; }
+    .nav-dock-item { flex-direction: row; min-width: 0; padding: 12px clamp(8px, 0.9vw, 14px); border-radius: 0; font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #2d3561; background: none !important; box-shadow: none !important; transform: none !important; }
+    .nav-dock-item svg { display: none; }
+    .nav-dock-item:hover, .nav-dock-item.active { color: #2d3561; }
+    .nav-dock-item.active::after { display: none; }
+    .nav-dock-item[href="contact.html"] { margin-left: clamp(8px, 1.6vw, 22px); padding: 9px 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--besties-pink) !important; transition: background 0.25s ease, color 0.25s ease; }
+    .nav-dock-item[href="contact.html"]:hover { background: var(--besties-pink) !important; color: #fff; }
+}
+/* Tablet and phone: same bar with logo left and menu button right */
+@media (max-width: 1024px) {
+    .navbar { padding: 10px 12px 0; }
+    .nav-dock { height: 58px; padding: 0 70px 0 14px; border-radius: 18px; }
+    .nav-dock-items { display: none; }
+    .nav-dock-logo img { height: 40px; }
+    .hamburger-menu { position: absolute; right: 22px; top: 39px; transform: translateY(-50%); padding: 10px; gap: 5px; }
+    .hamburger-menu span { width: 22px; background: #2d3561; }
+    /* garland along the top of the phone menu drawer */
+    .mobile-menu-content::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 40px; pointer-events: none;
+        background: url("assets/nav-garland.webp") center top / 100% auto no-repeat;
+    }
+    .mobile-menu-close { margin-top: 18px; }
+    .mobile-menu { z-index: 1100; } /* open drawer sits above the bar */
+    .nav-dock::after { top: -9px; width: min(230px, 56%); }
+}
+/* room for the bar above the hero */
+.hero { padding-top: 112px; }
+@media (min-width: 769px) { .hero { padding-top: clamp(118px, 15vh, 140px); } }
+
+/* ===== Minimal refresh (Dec 2026) ===== */
+/* Quick-link cards: one calm label style instead of four colours */
+.action-card { box-shadow: 0 2px 10px rgba(45, 53, 97, 0.08); min-height: 0; background: #fff; }
+.action-card .action-card-header,
+.action-card:nth-child(n) .action-card-header { background: #fff; color: var(--navy, #2d3561); font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: 0.08em; font-size: 0.85rem; min-height: 52px; border-top: 3px solid var(--besties-pink); }
+.action-card:hover .action-card-header { color: var(--besties-pink); }
+/* Become a Bestie: soft festive banner, no heavy blue block */
+.featured-banner { background: linear-gradient(90deg, #fde8f7 0%, #f9d9f4 100%); margin-bottom: 0; min-height: 320px; box-shadow: 0 6px 24px rgba(255, 107, 157, 0.12); }
+.featured-content { color: #2d3561; }
+.featured-content h2 { color: #2d3561; }
+.featured-tagline { color: #5b3a78; font-style: normal; }
+.featured-btn { border-radius: 999px; }
+.featured-image { object-position: left center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.featured-actions-section { padding: 60px 20px 40px; }
+@media (max-width: 768px) { .featured-image { display: block; height: auto; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); } }
+/* Consistent section headings */
+.faq-section h2 { color: var(--dark-gray); background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset; }
     </style>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -2042,7 +2131,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
             <span></span>
         </button>
         <div class="nav-dock" id="navDock">
-            <button type="button" class="nav-dock-logo" id="navDockToggle" aria-expanded="true" aria-controls="navDockItems" aria-label="Collapse menu" title="Menu"><img src="assets/besties-logo-christmas-480.webp" alt=""></button>
+            <button type="button" class="nav-dock-logo" id="navDockToggle" aria-label="Besties home, back to top" title="Back to top"><img src="assets/besties-logo-christmas-480.webp" alt=""></button>
             <div class="nav-dock-items" id="navDockItems"><div class="nav-dock-track">
             <a href="#home" class="nav-dock-item" data-section="home">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -2133,7 +2222,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     <!-- Mission Statement Section -->
     <section style="background: white; padding: 80px 20px; text-align: center;">
         <div style="max-width: 800px; margin: 0 auto;">
-            <h2 style="font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--besties-pink); margin-bottom: 1.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">We are building the next generation of girls who believe in themselves!</h2>
+            <h2 style="font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--dark-gray); margin-bottom: 1.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">We are building the next generation of <span style="color: var(--besties-pink);">girls who believe in themselves!</span></h2>
             <p style="font-size: clamp(0.95rem, 2vw, 1.05rem); color: #555; line-height: 1.8; margin: 0;">Besties is a community where girls build confidence, form lasting friendships, and discover who they are through learning, creativity, and meaningful experiences — through camps, events and everything in between.</p>
         </div>
         <div class="pillars" id="pillars" style="max-width: 1100px; margin: 3.5rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.75rem;">
@@ -2159,15 +2248,6 @@ html.splash-on, html.splash-on body { overflow: hidden; }
             </div>
         </div>
         <div class="pillars-dots" id="pillarsDots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span></div>
-    </section>
-
-    <!-- Join the Community -->
-    <section style="padding: 60px 20px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); text-align: center;">
-        <div style="max-width: 700px; margin: 0 auto;">
-            <h2 style="font-size: clamp(1.6rem, 4vw, 2.2rem); color: white; margin-bottom: 0.75rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">Join the Community</h2>
-            <p style="font-size: 1rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; max-width: 520px; margin-left: auto; margin-right: auto;">No application needed — get first word on camps, events and Besties news, free, on our WhatsApp Channel.</p>
-            <a class="hover-pop" href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: #25D366; color: white; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.15);">💬 Join Our WhatsApp Community</a>
-        </div>
     </section>
 
     <!-- What's Happening Section -->
@@ -2229,7 +2309,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                     <p class="featured-tagline">Besties Membership is coming soon. For now, join our community through camps and events.</p>
                     <span class="featured-btn" style="display: inline-block; opacity: 0.85; cursor: default;" aria-disabled="true">Coming Soon</span>
                 </div>
-                <img loading="lazy" decoding="async" src="assets/image_4-1200.webp" alt="Besties Community" class="featured-image">
+                <img loading="lazy" decoding="async" src="assets/become-bestie-christmas.webp" width="1200" height="937" alt="Four cartoon Besties girls in Santa hats pointing and smiling, with snowflakes and presents" class="featured-image">
             </div>
         </div>
     </section>
@@ -2547,41 +2627,52 @@ mobileMenuItems.forEach(item => {
     };
 });
 
-// Desktop dock: slides into the logo, highlights the section in view
+// Festive top bar: logo returns to top; sliding pink underline follows hover and the section in view
 (function initDock() {
     const dock = document.getElementById('navDock');
     const toggle = document.getElementById('navDockToggle');
     if (!dock || !toggle) return;
+    const track = dock.querySelector('.nav-dock-track');
+    const links = Array.prototype.filter.call(dock.querySelectorAll('.nav-dock-item'), function (a) { return a.getAttribute('href') !== 'contact.html'; });
     const items = dock.querySelectorAll('.nav-dock-item[data-section]');
     const faq = document.getElementById('faq');
+    const ink = document.createElement('span');
+    ink.className = 'nav-ink';
+    ink.setAttribute('aria-hidden', 'true');
+    if (track) track.appendChild(ink);
+    let hovering = null;
 
-    function setCollapsed(collapsed) {
-        dock.classList.toggle('collapsed', collapsed);
-        toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        toggle.setAttribute('aria-label', collapsed ? 'Expand menu' : 'Collapse menu');
+    function moveInk(el) {
+        const label = el && el.querySelector('span');
+        if (!label || !el.offsetParent) { ink.style.opacity = '0'; return; }
+        ink.style.left = (el.offsetLeft + label.offsetLeft) + 'px';
+        ink.style.width = label.offsetWidth + 'px';
+        ink.style.opacity = '1';
     }
+    function activeLink() { return dock.querySelector('.nav-dock-item.active'); }
 
-    toggle.addEventListener('click', function () {
-        setCollapsed(!dock.classList.contains('collapsed'));
+    toggle.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    links.forEach(function (a) {
+        a.addEventListener('mouseenter', function () { hovering = a; moveInk(a); });
+        a.addEventListener('focus', function () { moveInk(a); });
     });
-
-    let lastY = window.scrollY;
+    if (track) track.addEventListener('mouseleave', function () { hovering = null; moveInk(activeLink()); });
 
     function onScroll() {
         const y = window.scrollY;
-        if (y > lastY && y > 120) setCollapsed(true);
-        else if (y < 40) setCollapsed(false);
-        lastY = y;
-
         const inFaq = faq && y + window.innerHeight * 0.4 >= faq.offsetTop;
         items.forEach(function (item) {
             const on = item.dataset.section === (inFaq ? 'faq' : 'home');
             item.classList.toggle('active', on);
             if (on) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current');
         });
+        if (!hovering) moveInk(activeLink());
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { moveInk(hovering || activeLink()); });
+    window.addEventListener('load', function () { moveInk(activeLink()); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveInk(activeLink()); });
     onScroll();
 })();
 
