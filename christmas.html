@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1f2350">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <title>12 Days of Christmas with the Besties 🎄 | Besties Africa</title>
+    <link rel="canonical" href="https://www.bestiesafrica.com/christmas.html">
+    <!-- Wonderland is parked for now: hidden from search engines. Remove this line when it goes live. -->
+    <meta name="robots" content="noindex, nofollow">
+    <!-- seo -->
+    <meta name="description" content="Step into the Besties Christmas Wonderland: open a new door every day for the 12 Days of Christmas and send us your Christmas wish.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Besties Africa">
+    <meta property="og:title" content="12 Days of Christmas with the Besties 🎄">
+    <meta property="og:description" content="Open a new door every day from 14 to 25 December and send us your Christmas wish.">
+    <meta property="og:url" content="https://www.bestiesafrica.com/christmas.html">
+    <meta property="og:image" content="https://www.bestiesafrica.com/assets/besties-logo-christmas.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- /seo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap">
+    <link rel="stylesheet" href="news-article.css">
+    <style>
+        :root {
+            --wood: #ff6b9d; --wood-dark: #e0457d; --wood-line: rgba(130, 20, 75, 0.22);
+            --brass-hi: #fff0a0; --brass: #ffd84d; --brass-lo: #d9a520;
+            --cream: #fff7fb; --ink: #2d1f3d;
+        }
+        body { background: #1f2350; }
+        .nav-bar { background: #fff; }
+
+        /* ---------- Cozy room backdrop ---------- */
+        .room {
+            position: relative; overflow: hidden; color: #fff;
+            /* Festive room illustration (made with Higgsfield), fading into Besties navy below */
+            background:
+                linear-gradient(180deg, rgba(31,35,80,0.5) 0%, rgba(31,35,80,0.3) 35%, rgba(31,35,80,0.55) 70%, #1f2350 100%) center top / 100% 56.6vw no-repeat,
+                url("assets/xmas-wonderland-bg.webp") center top / 100% auto no-repeat,
+                #1f2350;
+        }
+        @media (max-width: 600px) {
+            .room {
+                background:
+                    linear-gradient(180deg, rgba(31,35,80,0.55) 0%, rgba(31,35,80,0.35) 30%, rgba(31,35,80,0.6) 70%, #1f2350 100%) center top / 100% 177vw no-repeat,
+                    url("assets/xmas-wonderland-bg-mobile.webp") center top / 100% auto no-repeat,
+                    #1f2350;
+            }
+        }
+        .room::before, .room::after { content: ""; position: absolute; inset: 0; pointer-events: none; display: none; }
+        /* blurred tree lights / bokeh */
+        .room::before {
+            filter: blur(7px); opacity: 0.85;
+            background:
+                radial-gradient(circle at 88% 8%, #ffd76a 0 14px, transparent 16px),
+                radial-gradient(circle at 93% 16%, #d5a6e0 0 10px, transparent 12px),
+                radial-gradient(circle at 82% 20%, #ff6b9d 0 12px, transparent 14px),
+                radial-gradient(circle at 96% 27%, #ffe08a 0 16px, transparent 18px),
+                radial-gradient(circle at 86% 33%, #ffd76a 0 9px, transparent 11px),
+                radial-gradient(circle at 91% 42%, #ff6b9d 0 13px, transparent 15px),
+                radial-gradient(circle at 80% 48%, #ffe39a 0 11px, transparent 13px),
+                radial-gradient(circle at 95% 55%, #ffd76a 0 15px, transparent 17px),
+                radial-gradient(circle at 85% 64%, #d5a6e0 0 10px, transparent 12px),
+                radial-gradient(circle at 92% 74%, #ff6b9d 0 12px, transparent 14px),
+                radial-gradient(circle at 98% 86%, #ffe08a 0 14px, transparent 16px),
+                radial-gradient(circle at 7% 10%, #ffd76a 0 10px, transparent 12px),
+                radial-gradient(circle at 13% 18%, #ff6b9d 0 8px, transparent 10px),
+                radial-gradient(circle at 4% 30%, #ffe08a 0 12px, transparent 14px),
+                radial-gradient(circle at 11% 40%, #ffd76a 0 9px, transparent 11px),
+                radial-gradient(circle at 3% 58%, #d5a6e0 0 13px, transparent 15px),
+                radial-gradient(circle at 9% 75%, #ff6b9d 0 10px, transparent 12px),
+                radial-gradient(circle at 5% 90%, #ffe08a 0 12px, transparent 14px),
+                radial-gradient(circle at 40% 6%, rgba(255, 216, 77, 0.6) 0 8px, transparent 10px),
+                radial-gradient(circle at 62% 9%, rgba(213, 166, 224, 0.6) 0 6px, transparent 8px);
+        }
+        /* soft greenery corners */
+        .room::after {
+            filter: blur(18px); opacity: 0.55;
+            background:
+                radial-gradient(ellipse 22% 30% at 100% 40%, #8a4fa8 0%, transparent 70%),
+                radial-gradient(ellipse 18% 22% at 0% 15%, #8a4fa8 0%, transparent 70%),
+                radial-gradient(ellipse 70% 18% at 50% 100%, #2d3561 0%, transparent 70%);
+        }
+        .room > * { position: relative; z-index: 1; }
+
+        /* ---------- Title ---------- */
+        .wl-head { text-align: center; padding: clamp(44px, 7vw, 72px) 16px 10px; }
+        .wl-head img { width: clamp(120px, 16vw, 170px); height: auto; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4)); }
+        .wl-title {
+            display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 20px);
+            font-family: 'Playfair Display', Georgia, serif; font-weight: 900; line-height: 1.05;
+            font-size: clamp(2rem, 6.4vw, 4.6rem); margin: 0.6rem 0 0.4rem;
+            text-shadow: 0 4px 0 rgba(0,0,0,0.25), 0 10px 30px rgba(0,0,0,0.45);
+        }
+        .wl-title .orn { font-size: 0.75em; display: inline-flex; flex-direction: column; align-items: center; line-height: 0.9; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+        .wl-title .orn small { font-size: 0.6em; }
+        .wl-tag { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(1rem, 2.4vw, 1.3rem); color: var(--brass-hi); letter-spacing: 0.04em; }
+        .wl-sub { max-width: 600px; margin: 0.6rem auto 0; opacity: 0.85; font-size: clamp(0.9rem, 2vw, 1rem); }
+        .wl-all { display: inline-block; margin: 0.9rem auto 0; padding: 6px 16px; border-radius: 999px; background: rgba(255, 107, 157, 0.25); border: 1px solid rgba(255, 107, 157, 0.5); font-weight: 600; font-size: clamp(0.8rem, 1.8vw, 0.92rem); }
+        .wl-head .wl-cd { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+        .wl-cd { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.2rem; padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,224,150,0.3); font-size: 0.85rem; }
+        .wl-cd b { font-family: 'Playfair Display', serif; color: var(--brass-hi); font-size: 1.05rem; }
+
+        /* ---------- Doors ---------- */
+        .doors {
+            max-width: 1240px; margin: 0 auto; padding: clamp(28px, 4vw, 44px) clamp(14px, 3vw, 32px) clamp(56px, 8vw, 90px);
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(12px, 1.8vw, 24px);
+        }
+        .dw { position: relative; aspect-ratio: 3 / 4; perspective: 1200px; cursor: pointer; }
+        .inside {
+            position: absolute; inset: 4%; border-radius: 10px;
+            background: radial-gradient(circle at 50% 40%, #fff7fb 0%, #ffe0ee 70%, #f5c2d6 100%);
+            box-shadow: inset 0 8px 22px rgba(120, 30, 80, 0.35);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink);
+        }
+        .inside .em { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1; }
+        .inside .lbl { font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(0.8rem, 1.4vw, 1rem); }
+        .inside .re { font-size: 0.7rem; font-weight: 600; color: #a0507a; }
+
+        .door {
+            position: absolute; inset: 0; border: 0; padding: 0; border-radius: 14px; cursor: inherit;
+            transform-origin: right center; transition: transform 0.9s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+            background:
+                repeating-linear-gradient(90deg, transparent 0 calc(16.66% - 2px), var(--wood-line) calc(16.66% - 2px) 16.66%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 3px, transparent 3px 9px, rgba(0,0,0,0.04) 9px 11px, transparent 11px 19px),
+                linear-gradient(180deg, #ff86b0 0%, var(--wood) 45%, var(--wood-dark) 100%);
+            box-shadow: inset 0 0 0 5px #c23a74, inset 0 0 0 7px rgba(255,255,255,0.12), 0 14px 26px rgba(0,0,0,0.45);
+            backface-visibility: hidden;
+        }
+        /* inner raised panel */
+        .door::before {
+            content: ""; position: absolute; inset: 7% 9%; border-radius: 6px;
+            box-shadow: inset 0 0 0 3px rgba(140, 30, 85, 0.4), inset 3px 3px 0 3px rgba(255,255,255,0.08), 0 1px 0 rgba(255,255,255,0.12);
+        }
+        .door:hover { filter: brightness(1.07); }
+        .door:focus-visible { outline: 3px solid var(--brass-hi); outline-offset: 4px; }
+
+        .plaque {
+            position: absolute; left: 50%; top: 42%; transform: translate(-58%, -50%);
+            width: 50%; aspect-ratio: 1; border-radius: 12%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', Georgia, serif; font-weight: 900; color: var(--ink);
+            font-size: clamp(1.5rem, 3.6vw, 3rem);
+            background: linear-gradient(145deg, var(--brass-hi) 0%, var(--brass) 55%, #f2c230 100%);
+            box-shadow: inset 0 0 0 3px #e0b52a, inset 0 2px 0 4px rgba(255,255,255,0.35), 0 4px 8px rgba(0,0,0,0.35);
+            text-shadow: 0 1px 0 rgba(255,255,255,0.45);
+        }
+        .date { position: absolute; left: 0; right: 8%; top: 64%; text-align: center; font-size: clamp(0.55rem, 1vw, 0.72rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.92); }
+        .hinge { position: absolute; right: 3%; width: 9%; height: 6%; border-radius: 3px; background: linear-gradient(180deg, var(--brass-hi), var(--brass-lo)); box-shadow: 0 2px 3px rgba(0,0,0,0.4); }
+        .hinge::after { content: ""; position: absolute; left: -45%; top: 25%; width: 60%; height: 50%; border-radius: 50%; background: inherit; }
+        .hinge.t { top: 13%; } .hinge.b { bottom: 13%; }
+        .knob { position: absolute; right: 12%; top: 45%; width: 6%; height: 14%; border-radius: 40% 40% 50% 50%; background: radial-gradient(circle at 40% 30%, var(--brass-hi), var(--brass-lo)); box-shadow: 0 3px 4px rgba(0,0,0,0.45); }
+        .knob::before { content: ""; position: absolute; left: 50%; top: -22%; width: 70%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 40% 30%, var(--brass-hi), var(--brass-lo)); }
+        .lock { position: absolute; right: 15%; bottom: 6%; width: 17%; }
+        .lock svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.45)); }
+        .spark { position: absolute; right: 17%; top: 3%; font-size: clamp(1.2rem, 2.4vw, 1.9rem); line-height: 1; color: #fff; text-shadow: 0 0 10px #fff, 0 0 18px #ff6b9d, 0 0 28px rgba(255,107,157,0.8); animation: sparkle 2.4s ease-in-out infinite; }
+        @keyframes sparkle { 0%,100% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: 0.55; transform: scale(0.85) rotate(30deg); } }
+
+        /* states */
+        .dw.locked .door {
+            background:
+                repeating-linear-gradient(90deg, transparent 0 calc(16.66% - 2px), rgba(60, 30, 100, 0.25) calc(16.66% - 2px) 16.66%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 3px, transparent 3px 9px, rgba(0,0,0,0.04) 9px 11px, transparent 11px 19px),
+                linear-gradient(180deg, #a985c9 0%, #8c66b0 50%, #74519a 100%);
+            box-shadow: inset 0 0 0 5px #5d3f85, inset 0 0 0 7px rgba(255,255,255,0.1), 0 14px 26px rgba(0,0,0,0.4);
+        }
+        .dw.locked .door::before { box-shadow: inset 0 0 0 3px rgba(60, 30, 100, 0.4), inset 3px 3px 0 3px rgba(255,255,255,0.08); }
+        .dw.locked .plaque { color: #4a3470; background: linear-gradient(145deg, #f6eefb 0%, #e3d2ef 60%, #d3bde5 100%); box-shadow: inset 0 0 0 3px #c3a6da, inset 0 2px 0 4px rgba(255,255,255,0.4), 0 4px 8px rgba(0,0,0,0.3); }
+        .dw.locked .date { color: rgba(255, 255, 255, 0.8); }
+        .dw.locked { cursor: not-allowed; }
+        .dw.locked .spark { display: none; }
+        .dw.today .door { box-shadow: inset 0 0 0 5px #c23a74, 0 0 0 3px var(--brass-hi), 0 0 30px rgba(255, 215, 106, 0.6), 0 14px 26px rgba(0,0,0,0.45); }
+        .dw.open .door { transform: rotateY(72deg); filter: brightness(0.85); box-shadow: inset 0 0 0 5px #c23a74, -10px 10px 24px rgba(0,0,0,0.5); }
+        .dw.open .inside { box-shadow: inset 0 8px 22px rgba(120, 30, 80, 0.35), 0 0 26px rgba(255, 107, 157, 0.35); }
+        .dw.open .door:hover { filter: none; }
+        @keyframes doorShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px) rotate(-1deg); } 60% { transform: translateX(6px) rotate(1deg); } }
+        .dw.shake .door { animation: doorShake .4s ease; }
+        .note { text-align: center; min-height: 1.4em; margin-top: -40px; padding-bottom: 40px; color: var(--brass-hi); font-weight: 600; }
+
+        /* ---------- Surprise card ---------- */
+        .surprise { margin: auto; border: 0; border-radius: 20px; padding: 0; max-width: 440px; width: calc(100% - 40px); background: var(--cream); box-shadow: 0 30px 70px rgba(0,0,0,0.5); overflow: hidden; }
+        .surprise::backdrop { background: rgba(25, 20, 60, 0.65); backdrop-filter: blur(3px); }
+        .s-top { position: relative; text-align: center; padding: 26px 24px 20px; color: #fff; background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(130,20,75,0.2) 38px 40px), linear-gradient(180deg, #ff86b0, #e0457d); }
+        .s-top .em { font-size: 3rem; line-height: 1; display: block; }
+        .s-top .day { display: inline-block; margin-top: 0.7rem; padding: 3px 12px; border-radius: 6px; background: linear-gradient(145deg, var(--brass-hi), var(--brass)); color: var(--ink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+        .s-top h3 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.6rem; margin-top: 0.5rem; }
+        .s-body { padding: 22px 26px 26px; text-align: center; color: #4a3a55; }
+        .s-body .btn { margin-top: 1.1rem; }
+        .s-body .btn[hidden] { display: none; }
+        .s-body .btn.primary { background: linear-gradient(180deg, #ff86b0, #e0457d); box-shadow: inset 0 0 0 2px var(--brass); }
+        .s-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.2); color: #fff; font-size: 1.3rem; cursor: pointer; }
+        .s-close:hover { background: rgba(255,255,255,0.35); }
+
+        /* ---------- Lower sections ---------- */
+        .cozy-sec { max-width: 1000px; margin: 0 auto; padding: clamp(44px, 7vw, 70px) 20px; color: #fff; text-align: center; }
+        .cozy-sec h2 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(1.7rem, 4.4vw, 2.6rem); margin-bottom: 0.4rem; }
+        .cozy-sec > p { opacity: 0.85; max-width: 580px; margin: 0 auto 2rem; }
+        .wish-card { max-width: 600px; margin: 0 auto; text-align: left; background: var(--cream); color: var(--ink); border-radius: 20px; padding: clamp(22px, 4vw, 32px); box-shadow: 0 18px 40px rgba(0,0,0,0.35); border: 3px solid var(--brass); }
+        .wish-card label { display: block; font-weight: 700; font-size: 0.9rem; margin: 0 0 6px; }
+        .wish-card input, .wish-card textarea { width: 100%; font: inherit; padding: 12px 14px; border: 2px solid #f3d6e4; border-radius: 12px; margin-bottom: 1rem; resize: vertical; background: #fff; }
+        .wish-card input:focus, .wish-card textarea:focus { outline: none; border-color: var(--wood); }
+        .wish-card .btn { border: 0; cursor: pointer; width: 100%; font-size: 1rem; background: linear-gradient(180deg, #ff86b0, #e0457d); color: #fff; }
+        .wish-card.wish-locked { position: relative; }
+        .wish-card.wish-locked input, .wish-card.wish-locked textarea { background: #f7eff5; cursor: not-allowed; }
+        .wish-card.wish-locked .btn { background: linear-gradient(180deg, #a985c9, #74519a); cursor: not-allowed; opacity: 0.9; }
+        .wish-badge { display: none; margin: 0 auto 1.2rem; width: fit-content; padding: 6px 14px; border-radius: 999px; background: var(--brass); color: var(--ink); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+        .wish-locked .wish-badge { display: block; }
+        .wish-hint { font-size: 0.8rem; color: #8a6a85; text-align: center; margin-top: 0.8rem; }
+        .cozy-end { padding-top: 0; }
+        .cozy-end .cozy-btns { margin-top: 0; }
+        .cozy-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 2rem; }
+        .btn.gold { background: linear-gradient(145deg, var(--brass-hi), var(--brass)); color: var(--ink); }
+        .btn.line { border: 2px solid rgba(255,255,255,0.6); color: #fff; }
+        .btn.line:hover { background: rgba(255,255,255,0.1); }
+        .footer { background: #fff; }
+
+        @media (max-width: 1000px) { .doors { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 600px) {
+            .doors { grid-template-columns: repeat(3, 1fr); }
+            .door { border-radius: 10px; box-shadow: inset 0 0 0 3px #c23a74, 0 10px 18px rgba(0,0,0,0.45); }
+            .wl-title .orn { display: none; }
+            .wl-cd { border-radius: 16px; gap: 4px 10px; padding: 8px 12px; font-size: 0.8rem; }
+            .wl-cd > span:first-of-type { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .door { transition: none; } .spark { animation: none; } .dw.shake .door { animation: none; }
+        }
+    </style>
+  <!-- Vercel Web Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-logo"><img src="assets/besties-logo-christmas-480.webp" alt="Besties" class="nav-logo-img"></a>
+        <a href="index.html" class="nav-back">← Home</a>
+    </nav>
+
+    <main class="room">
+        <header class="wl-head">
+            <img src="assets/besties-logo-christmas-480.webp" alt="Besties Christmas logo" width="480" height="321">
+            <h1 class="wl-title">
+                <span class="orn" aria-hidden="true">⭐<small>🎄</small></span>
+                <span>12 Days of Christmas</span>
+                <span class="orn" aria-hidden="true">⭐<small>🎄</small></span>
+            </h1>
+            <div class="wl-tag">with the Besties</div>
+            <p class="wl-sub">A new door unlocks every day from 14 to 25 December. Tap a door to swing it open and find your surprise!</p>
+            <p class="wl-all">🎉 Open to everyone: girls, boys, mums, dads, grandparents and the whole family. No sign-up needed!</p>
+            <div class="wl-cd" id="wlCountdown" role="timer" aria-label="Countdown to Day 1 of the Christmas Wonderland">🎁 <span>Door 1 opens in</span><span><b data-u="d">00</b> days</span><span><b data-u="h">00</b> hrs</span><span><b data-u="m">00</b> mins</span><span><b data-u="s">00</b> secs</span></div>
+        </header>
+
+        <section class="doors" id="doors" aria-label="12 Days of Christmas doors"></section>
+        <p class="note" id="note" aria-live="polite"></p>
+
+        <section class="cozy-sec" aria-labelledby="wish-h">
+            <h2 id="wish-h">Send Us Your Christmas Wish ✨</h2>
+            <p id="wishIntro">What are you wishing for this Christmas, or hoping for in 2027? Write it below and send it straight to the Besties team on WhatsApp. Children, parents and grandparents are all welcome to send one!</p>
+            <form class="wish-card" id="wishForm">
+                <div class="wish-badge">🔒 Opens on Christmas Day</div>
+                <label for="wishName">Your first name</label>
+                <input id="wishName" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="e.g. Ama">
+                <label for="wishText">My Christmas wish</label>
+                <textarea id="wishText" name="wish" rows="4" maxlength="500" required placeholder="This Christmas I wish..."></textarea>
+                <button type="submit" class="btn">Send My Wish on WhatsApp 🎁</button>
+                <p class="wish-hint">This opens WhatsApp with your wish ready to send. Under 13? Ask a parent or guardian to send it for you.</p>
+            </form>
+        </section>
+
+        <section class="cozy-sec cozy-end">
+            <div class="cozy-btns">
+                <a class="btn gold" href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener">Join Our WhatsApp Community</a>
+                <a class="btn line" href="index.html">Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="surprise" id="surprise" aria-labelledby="sTitle">
+        <div class="s-top">
+            <button class="s-close" id="sClose" aria-label="Close">&times;</button>
+            <span class="em" id="sEm"></span>
+            <span class="day" id="sDay"></span>
+            <h3 id="sTitle"></h3>
+        </div>
+        <div class="s-body">
+            <p id="sText"></p>
+            <a class="btn primary" id="sLink" href="#" hidden></a>
+        </div>
+    </dialog>
+
+    <footer class="footer">
+        <p>Merry Christmas from all of us at Besties 🎄 &middot; &copy; 2026 Besties &middot; <a href="https://wa.me/233248051774" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="index.html">Home</a></p>
+    </footer>
+
+    <script>
+    (function () {
+        /* ===== Settings: door 1 opens on START_DAY December 2026 (Ghana time / GMT) ===== */
+        var YEAR = 2026, START_DAY = 14;
+        /* PREVIEW: true unlocks every door right now. Set back to false before going live! */
+        var PREVIEW_ALL_OPEN = false;
+
+        /* Countdown to Day 1 of the Wonderland; afterwards it shows that the Wonderland is open */
+        var cd = document.getElementById('wlCountdown'), start = Date.UTC(YEAR, 11, START_DAY), end = Date.UTC(YEAR, 11, 25);
+        function tick() {
+            var left = start - Date.now();
+            if (left <= 0) {
+                cd.textContent = Date.now() >= end ? '🎄 Merry Christmas, everyone! ❤️' : '🎄 The Wonderland is open! A new door unlocks every day.';
+                cd.removeAttribute('role'); clearInterval(t); return;
+            }
+            var v = { d: Math.floor(left / 864e5), h: Math.floor(left % 864e5 / 36e5), m: Math.floor(left % 36e5 / 6e4), s: Math.floor(left % 6e4 / 1e3) };
+            for (var k in v) cd.querySelector('[data-u="' + k + '"]').textContent = String(v[k]).padStart(2, '0');
+        }
+        var t = setInterval(tick, 1000); tick();
+
+        /* The 12 surprises: [emoji, title, message, optional link, optional link text] */
+        var DAYS = [
+            ['🎄', 'Deck the Halls', 'Let\u2019s get festive! Decorate something together today: the Christmas tree, the front door, a window or even your bedroom. Paper snowflakes and paper chains count too, so put on some Christmas music and get creative!'],
+            ['💖', 'Today’s Affirmation', 'Say it out loud, and get everyone at home to say it too: “I am kind, I am brave, and I am enough.”'],
+            ['✍️', 'Thank-You Note', 'Write a short thank-you note to someone who made your year better: a teacher, a friend, a neighbour or someone in your family. Then give it to them! Grown-ups, this one is for you too.'],
+            ['🍪', 'Festive Kitchen Challenge', 'Make a simple Christmas treat together. Little ones can mix and decorate while grown-ups handle the oven. Need some inspiration? See how the girls at Besties Summer Camp took on the Tasty Goodness Challenge.', 'news-tasty-goodness-challenge.html', 'Read the Challenge Story'],
+            ['🎧', 'Listen Together', 'Press play on the Besties Podcast: real conversations about growing up, friendship and confidence. A lovely one for parents and children to listen to together.', 'podcast.html', 'Go to the Podcast'],
+            ['🎁', 'Kindness Challenge', 'Give three people a genuine compliment today. Watch how it brightens their day and yours!'],
+            ['📸', 'Memory Lane', 'Look through your photos from 2026 together and pick a favourite memory each. Want to see some of ours? Take a peek at Besties Summer Camp.', 'camp.html', 'See Our Camp Photos'],
+            ['🎨', 'Make a Christmas Card', 'Grab some paper, colours and glitter and make a handmade card for someone special. Handmade is always the best kind!'],
+            ['🎯', 'Dream Big for 2027', 'Everyone at home writes down one goal for 2027, then the very first small step towards it. Share them with each other and cheer each other on!'],
+            ['🤲', 'The Gift of Giving', 'Together, pick a toy, book or piece of clothing you no longer use and give it to someone who needs it.'],
+            ['🕯️', 'Christmas Eve', 'Spend tonight with the people you love. Go around the table and share your favourite memory from 2026.'],
+            ['🎅', 'Merry Christmas!', 'Merry Christmas from all of us at Besties to you and your family! Thank you for spending the 12 Days of Christmas with us. We hope 2027 is your brightest year yet.', 'https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o', 'Join Our WhatsApp Community']
+        ];
+        var MONTH = 'Dec';
+        var LOCK_CLOSED = '<svg viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#d9a520"/></linearGradient></defs><path d="M7 14V9a5 5 0 0 1 10 0v5" fill="none" stroke="#c9c9c9" stroke-width="2.6"/><rect x="3" y="13" width="18" height="15" rx="2.5" fill="url(#br)" stroke="#b8901e" stroke-width="1"/><circle cx="12" cy="19.5" r="1.8" fill="#7a5a10"/><rect x="11.2" y="20" width="1.6" height="4" rx=".8" fill="#7a5a10"/></svg>';
+        var LOCK_OPEN = '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M7 14V7a5 5 0 0 1 10 0v1" fill="none" stroke="#c9c9c9" stroke-width="2.6"/><rect x="3" y="13" width="18" height="15" rx="2.5" fill="#ffd84d" stroke="#b8901e" stroke-width="1"/><circle cx="12" cy="19.5" r="1.8" fill="#7a5a10"/><rect x="11.2" y="20" width="1.6" height="4" rx=".8" fill="#7a5a10"/></svg>';
+
+        var KEY = 'besties12Days' + YEAR, opened = {};
+        try { opened = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+        function unlocked(n) { return PREVIEW_ALL_OPEN || Date.now() >= Date.UTC(YEAR, 11, START_DAY + n - 1); }
+        var now = new Date(), todayN = 0;
+        if (now.getUTCFullYear() === YEAR && now.getUTCMonth() === 11) { var dd = now.getUTCDate() - START_DAY + 1; if (dd >= 1 && dd <= 12) todayN = dd; }
+
+        var grid = document.getElementById('doors'), note = document.getElementById('note');
+        DAYS.forEach(function (d, i) {
+            var n = i + 1, date = (START_DAY + i) + ' ' + MONTH, open = unlocked(n);
+            var w = document.createElement('div');
+            w.className = 'dw' + (open ? '' : ' locked') + (n === todayN ? ' today' : '') + (open && opened[n] ? ' open' : '');
+            w.innerHTML =
+                '<div class="inside" aria-hidden="true"><span class="em">' + d[0] + '</span><span class="lbl">Day ' + n + '</span><span class="re">Tap to close</span></div>' +
+                '<button type="button" class="door" aria-label="' + (open ? 'Open door ' + n : 'Door ' + n + ', opens on ' + date) + '">' +
+                    '<span class="hinge t"></span><span class="hinge b"></span>' +
+                    '<span class="plaque">' + n + '</span><span class="date">' + date + '</span>' +
+                    '<span class="knob"></span>' +
+                    '<span class="lock">' + (open ? LOCK_OPEN : LOCK_CLOSED) + '</span>' +
+                    '<span class="spark" aria-hidden="true">\u2744\uFE0E</span>' +
+                '</button>';
+            w.addEventListener('click', function () { choose(w, n, date); });
+            grid.appendChild(w);
+        });
+
+        var dlg = document.getElementById('surprise');
+        function choose(w, n, date) {
+            if (!unlocked(n)) {
+                w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
+                note.textContent = 'No peeking! Door ' + n + ' opens on ' + date + '. 🤫';
+                return;
+            }
+            note.textContent = '';
+            var btn = w.querySelector('.door');
+            if (w.classList.contains('open')) {
+                /* already open: swing it shut */
+                w.classList.remove('open');
+                delete opened[n];
+                btn.setAttribute('aria-label', 'Open door ' + n);
+            } else {
+                w.classList.add('open');
+                opened[n] = 1;
+                btn.setAttribute('aria-label', 'Close door ' + n);
+                setTimeout(function () { show(n); }, 650);
+            }
+            try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {}
+        }
+        function show(n) {
+            var d = DAYS[n - 1];
+            document.getElementById('sEm').textContent = d[0];
+            document.getElementById('sDay').textContent = 'Day ' + n + ' · ' + (START_DAY + n - 1) + ' ' + MONTH;
+            document.getElementById('sTitle').textContent = d[1];
+            document.getElementById('sText').textContent = d[2];
+            var a = document.getElementById('sLink');
+            if (d[3]) {
+                a.href = d[3]; a.textContent = d[4]; a.hidden = false;
+                if (/^https?:/.test(d[3])) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+            } else a.hidden = true;
+            if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+        }
+        function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+        document.getElementById('sClose').addEventListener('click', closeDlg);
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+
+        /* Wish -> WhatsApp */
+        /* The wish form unlocks on Christmas Day (25 Dec, Ghana time) */
+        var wishForm = document.getElementById('wishForm'), wishOpen = Date.now() >= end;
+        if (!wishOpen) {
+            wishForm.classList.add('wish-locked');
+            wishForm.querySelectorAll('input, textarea, button').forEach(function (el) { el.disabled = true; });
+            wishForm.querySelector('button').textContent = '🔒 Wishes open on 25 December';
+            wishForm.querySelector('.wish-hint').textContent = 'Come back on Christmas Day to send us your wish! 🎄';
+            document.getElementById('wishIntro').textContent = 'On Christmas Day, tell us what you\u2019re wishing for this Christmas, or hoping for in 2027, and send it straight to the Besties team on WhatsApp. Children, parents and grandparents are all welcome to send one!';
+            var later = end - Date.now();
+            if (later < 864e5) setTimeout(function () { location.reload(); }, later + 1000);
+        }
+        wishForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (Date.now() < end) return;
+            var name = document.getElementById('wishName').value.trim();
+            var wish = document.getElementById('wishText').value.trim();
+            if (!wish) return;
+            var msg = '🎄 My Christmas wish' + (name ? ' (from ' + name + ')' : '') + ':\n' + wish;
+            window.open('https://wa.me/233248051774?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        });
+    })();
+    </script>
+    <script src="button-hover.js" defer></script>
+    <script src="assets/christmas.js" defer></script>
+</body>
+</html>

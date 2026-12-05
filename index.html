@@ -1666,6 +1666,18 @@ p {
     .happening-wrap + .swipe-dots span { width: 8px; height: 8px; border-radius: 50%; background: #f5c2d6; transition: all .2s; }
     .happening-wrap + .swipe-dots span.active { background: #FF6B9D; width: 22px; border-radius: 8px; }
 }
+/* Latest from the Community: 3 cards on desktop, arrows slide for more */
+.news-carousel { position: relative; }
+@media (min-width: 769px) {
+    .news-slider {
+        display: flex; gap: 1.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+        scrollbar-width: none; padding: 10px 0 28px;
+    }
+    .news-slider::-webkit-scrollbar { display: none; }
+    .news-slider > a { flex: 0 0 calc((100% - 3.5rem) / 3); scroll-snap-align: start; }
+    .news-prev { left: -22px; }
+    .news-next { right: -22px; }
+}
 @media (max-width: 768px) { .happening-slider { position: static; } .happening-wrap { display: grid; gap: 1.75rem; } }
 
 .pillars-dots { display: none; }
@@ -1976,6 +1988,8 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .cd-hero div { max-width: none; min-width: clamp(58px, 15vw, 96px); background: rgba(255,255,255,0.92); box-shadow: 0 6px 18px rgba(0,0,0,0.18); padding: clamp(8px, 2vw, 14px) 4px; }
 .cd-hero b { font-size: clamp(1.7rem, 6vw, 3rem); }
 .cd-hero span { font-size: clamp(0.6rem, 1.6vw, 0.8rem); }
+.hero-wonderland-link { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem; color: #e8203a; letter-spacing: 0.02em; }
+.hero-countdown-pill:hover .hero-wonderland-link { text-decoration: underline; }
 .cd-done { font-weight: 700; color: var(--besties-pink); margin: 0.9rem 0 0.4rem; }
 
 /* Homepage hero: clean white layout, headline block on top, group photo full-bleed at the bottom */
@@ -2016,7 +2030,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 </head>
 <body>
     <div id="splash" role="status" aria-label="Loading Besties">
-        <img src="assets/besties-logo-480.webp" alt="Besties">
+        <img src="assets/besties-logo-christmas-480.webp" alt="Besties">
         <p>Empowering Girls to Shine</p>
         <div class="splash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
@@ -2028,7 +2042,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
             <span></span>
         </button>
         <div class="nav-dock" id="navDock">
-            <button type="button" class="nav-dock-logo" id="navDockToggle" aria-expanded="true" aria-controls="navDockItems" aria-label="Collapse menu" title="Menu"><img src="assets/besties-logo-480.webp" alt=""></button>
+            <button type="button" class="nav-dock-logo" id="navDockToggle" aria-expanded="true" aria-controls="navDockItems" aria-label="Collapse menu" title="Menu"><img src="assets/besties-logo-christmas-480.webp" alt=""></button>
             <div class="nav-dock-items" id="navDockItems"><div class="nav-dock-track">
             <a href="#home" class="nav-dock-item" data-section="home">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -2091,9 +2105,18 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     <!-- Hero Section -->
     <section class="hero" id="home">
         <h1 class="sr-only">Besties: Empowering Girls to Shine. Camps, events and a podcast for girls in Ghana</h1>
-        <img src="assets/besties-logo-480.webp" alt="Besties" class="hero-logo">
+        <img src="assets/besties-logo-christmas-480.webp" alt="Besties" class="hero-logo">
         <div class="hero-content">
             <p class="hero-subtitle">EMPOWERING GIRLS TO SHINE</p>
+            <div class="hero-countdown-pill">
+                <div class="hero-countdown-label">🎄 Countdown to Christmas 🎁</div>
+                <div class="cd cd-hero" data-countdown="2026-12-25T00:00:00Z" data-done="Merry Christmas, Besties! 🎄❤️" role="timer" aria-label="Countdown to Christmas Day">
+                    <div><b data-u="d">00</b><span>Days</span></div>
+                    <div><b data-u="h">00</b><span>Hours</span></div>
+                    <div><b data-u="m">00</b><span>Mins</span></div>
+                    <div><b data-u="s">00</b><span>Secs</span></div>
+                </div>
+            </div>
             <div class="hero-ctas">
                 <a href="events.html" class="hero-cta-btn">Our Events</a>
                 <a href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener" class="hero-cta-btn hero-cta-btn-whatsapp">💬 Join Our Community</a>
@@ -2232,7 +2255,10 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     <section style="padding: 70px 20px; background: var(--light-gray);">
         <div style="max-width: 1100px; margin: 0 auto;">
             <h2 style="text-align: center; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--dark-gray); margin-bottom: 2.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">Latest from the Community</h2>
-            <div class="news-slider" id="newsSlider" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.75rem;">
+            <div class="news-carousel">
+            <button type="button" class="happening-arrow news-prev" aria-label="Previous stories" disabled>&#8249;</button>
+            <button type="button" class="happening-arrow news-next" aria-label="More stories">&#8250;</button>
+            <div class="news-slider" id="newsSlider">
                 <a href="news-yorm-nomination.html" style="text-decoration: none; color: inherit; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: block;">
                     <img loading="lazy" decoding="async" src="assets/yorm-nomination-thumb-640.webp" alt="Aggor Yorm, Founder of Besties" style="width: 100%; height: 280px; object-fit: cover; object-position: center 30%; display: block;">
                     <div style="padding: 1.25rem;">
@@ -2290,6 +2316,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                     </div>
                 </a>
             </div>
+            </div>
             <div class="pillars-dots" id="newsDots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div style="text-align: center; margin-top: 2.5rem;">
                 <a class="hover-pop" href="news.html" style="display: inline-block; padding: 12px 32px; border: 2px solid var(--besties-pink); color: var(--besties-pink); border-radius: 6px; font-weight: 700; text-decoration: none;">See All News →</a>
@@ -2306,6 +2333,15 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                 <p style="font-size: 1.05rem; color: #555; line-height: 1.8; margin-bottom: 1.5rem;">Besties began with a phone call and a WhatsApp voice note between four girls that grew into a podcast, then a community, and now camps and experiences reaching girls everywhere. Hear it straight from our founder, Aggor Yorm.</p>
                 <a class="hover-pop" href="our-story.html" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Read Our Story →</a>
             </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews (Trustindex widget) -->
+    <section style="padding: 70px 20px; background: var(--light-gray); text-align: center;">
+        <h2 style="font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">What Parents &amp; Besties Say</h2>
+        <p style="font-size: 0.95rem; color: #666; margin-bottom: 2rem;">Real reviews from our community on Google.</p>
+        <div style="max-width: 1200px; margin: 0 auto; text-align: left;">
+            <script defer async src='https://cdn.trustindex.io/loader.js?f18cd008742120542b2632f629f'></script>
         </div>
     </section>
 
@@ -2430,6 +2466,18 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 (function () {
     var el = document.getElementById('newsSlider'), dots = document.querySelectorAll('#newsDots span');
     if (!el || !dots.length) return;
+    var prev = document.querySelector('.news-prev'), next = document.querySelector('.news-next');
+    function step() { var a = el.firstElementChild; return a.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0); }
+    function update() {
+        var max = el.scrollWidth - el.clientWidth - 2;
+        if (prev) prev.disabled = el.scrollLeft <= 2;
+        if (next) next.disabled = el.scrollLeft >= max;
+    }
+    if (prev) prev.addEventListener('click', function () { el.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function () { el.scrollBy({ left: step(), behavior: 'smooth' }); });
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
     el.addEventListener('scroll', function () {
         var i = Math.round(el.scrollLeft / (el.firstElementChild.offsetWidth + 16));
         dots.forEach(function (d, n) { d.classList.toggle('active', n === i); });
@@ -2628,7 +2676,7 @@ if (navbar) {
         var end = new Date(el.getAttribute('data-countdown')).getTime();
         function tick() {
             var left = end - Date.now();
-            if (left <= 0) { el.outerHTML = '<div class="cd-done">It\'s happening today! 🎉</div>'; clearInterval(t); return; }
+            if (left <= 0) { var done = document.createElement('div'); done.className = 'cd-done'; done.textContent = el.getAttribute('data-done') || 'It\'s happening today! 🎉'; el.replaceWith(done); var pill = done.closest('.hero-countdown-pill'), lbl = pill && pill.querySelector('.hero-countdown-label'); if (lbl) lbl.style.display = 'none'; clearInterval(t); return; }
             var v = { d: Math.floor(left / 864e5), h: Math.floor(left % 864e5 / 36e5), m: Math.floor(left % 36e5 / 6e4), s: Math.floor(left % 6e4 / 1e3) };
             for (var k in v) el.querySelector('[data-u="' + k + '"]').textContent = String(v[k]).padStart(2, '0');
         }
@@ -2656,5 +2704,6 @@ if (navbar) {
 </script>
     <script src="assets/swipe.js" defer></script>
     <script src="button-hover.js" defer></script>
+    <script src="assets/christmas.js" defer></script>
 </body>
 </html>
