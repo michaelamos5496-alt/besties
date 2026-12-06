@@ -1,0 +1,35 @@
+/* Besties hearts + comments (Instagram-style) */
+.eg { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #f3e3ec; text-align: left; font-family: 'Montserrat', sans-serif; }
+.eg[hidden] { display: none; }
+.eg-bar { display: flex; align-items: center; gap: 14px; }
+.eg-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; border: 0; background: none; cursor: pointer; color: #2d3561; font: 600 0.9rem 'Montserrat', sans-serif; }
+.eg-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+.eg-btn:hover svg { transform: scale(1.08); }
+.eg-btn:focus-visible { outline: 2px solid #FF6B9D; outline-offset: 3px; border-radius: 8px; }
+.eg-heart[aria-pressed="true"] { color: #FF3B7A; }
+.eg-heart[aria-pressed="true"] svg { fill: #FF3B7A; stroke: #FF3B7A; }
+@keyframes egPop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 70% { transform: scale(0.92); } 100% { transform: scale(1); } }
+.eg-heart.pop svg { animation: egPop 0.45s ease; }
+.eg-likes { margin-top: 4px; font-weight: 700; font-size: 0.85rem; color: #2d3561; }
+.eg-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 260px; overflow-y: auto; }
+.eg-list li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: 0.88rem; line-height: 1.45; color: #333; }
+.eg-list li p { flex: 1; margin: 0; word-break: break-word; }
+.eg-list b { color: #2d3561; margin-right: 6px; }
+.eg-time { color: #a0a0b0; font-size: 0.74rem; margin-left: 6px; white-space: nowrap; }
+.eg-report { flex: none; border: 0; background: none; color: #c0c0cc; cursor: pointer; font-size: 0.72rem; padding: 2px 4px; border-radius: 6px; }
+.eg-report:hover { color: #FF3B7A; background: #fff5f9; }
+.eg-more { margin-top: 4px; border: 0; background: none; padding: 2px 0; cursor: pointer; color: #8a8aa0; font: 500 0.85rem 'Montserrat', sans-serif; }
+.eg-more:hover { color: #FF6B9D; }
+.eg-form { margin-top: 10px; display: grid; grid-template-columns: minmax(90px, 0.35fr) 1fr auto; gap: 8px; align-items: center; }
+.eg-form input { min-width: 0; font: 0.88rem 'Montserrat', sans-serif; padding: 10px 12px; border: 1.5px solid #f1e3ea; border-radius: 12px; background: #fff; color: #333; }
+.eg-form input:focus { outline: none; border-color: #FF6B9D; }
+.eg-post { border: 0; background: none; color: #FF6B9D; font: 700 0.9rem 'Montserrat', sans-serif; cursor: pointer; padding: 8px 6px; }
+.eg-post:disabled { opacity: 0.4; cursor: default; }
+.eg-note { grid-column: 1 / -1; margin: 0; font-size: 0.74rem; color: #9a9aac; }
+.eg-msg { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; font-weight: 600; color: #d6336c; min-height: 0; }
+.eg-msg:empty { display: none; }
+@media (max-width: 600px) {
+    .eg-form { grid-template-columns: 1fr auto; }
+    .eg-form .eg-name { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .eg-heart.pop svg { animation: none; } .eg-btn svg { transition: none; } }

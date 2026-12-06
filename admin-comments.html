@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Besties comments admin</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: #fff7fb; color: #2d3561; }
+        main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+        h1 { font-size: 1.5rem; margin: 0 0 4px; }
+        .sub { color: #7a7a90; margin: 0 0 24px; font-size: 0.9rem; }
+        .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        input, select, button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #ecd6e2; background: #fff; color: inherit; }
+        input { flex: 1; min-width: 200px; }
+        button { cursor: pointer; background: #FF6B9D; border-color: #FF6B9D; color: #fff; font-weight: 600; }
+        button.ghost { background: #fff; color: #2d3561; border-color: #ecd6e2; }
+        ul { list-style: none; padding: 0; margin: 20px 0 0; }
+        li { background: #fff; border: 1px solid #f1e3ea; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+        li.off { opacity: 0.5; }
+        li p { margin: 0; flex: 1; word-break: break-word; }
+        li small { color: #9a9aac; display: block; margin-top: 4px; }
+        .msg { margin-top: 12px; font-weight: 600; color: #d6336c; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Comments admin</h1>
+    <p class="sub">Remove any comment from the website. Hidden comments (removed, or reported by 3 people) are faded and can be restored.</p>
+    <div class="row">
+        <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" aria-label="Admin key">
+    </div>
+    <div class="row">
+        <select id="post" aria-label="Which post">
+            <option value="yorm-winner">She Won! Aggor Yorm (What's Happening)</option>
+            <option value="zuzu-pearson-award">Zuzu tops Ghana (What's Happening)</option>
+        </select>
+        <input id="custom" placeholder="or type another post id" aria-label="Other post id">
+        <button id="load" type="button">Load comments</button>
+    </div>
+    <div class="msg" id="msg" role="alert"></div>
+    <ul id="list"></ul>
+</main>
+<script>
+(function () {
+    var keyIn = document.getElementById('key'), list = document.getElementById('list'), msg = document.getElementById('msg');
+    try { keyIn.value = sessionStorage.getItem('egAdmin') || ''; } catch (e) {}
+    function post() { return document.getElementById('custom').value.trim() || document.getElementById('post').value; }
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    function load() {
+        msg.textContent = ''; try { sessionStorage.setItem('egAdmin', keyIn.value); } catch (e) {}
+        fetch('/api/engage?admin=1&post=' + encodeURIComponent(post()), { headers: { 'x-admin-key': keyIn.value } })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+                if (j.error) { msg.textContent = j.error; return; }
+                if (!j.comments.length) { list.innerHTML = '<li><p>No comments yet. ' + j.hearts + ' likes.</p></li>'; return; }
+                if (j.comments[0].hidden === undefined) msg.textContent = 'Admin key not accepted: showing public comments only.';
+                list.innerHTML = j.comments.slice().reverse().map(function (c) {
+                    return '<li class="' + (c.hidden ? 'off' : '') + '"><p><strong>' + esc(c.name) + '</strong> ' + esc(c.text) +
+                        '<small>' + new Date(c.ts).toLocaleString() + (c.hidden ? ' · hidden' : '') + '</small></p>' +
+                        '<button type="button" class="' + (c.hidden ? 'ghost' : '') + '" data-id="' + c.id + '" data-act="' + (c.hidden ? 'restore' : 'delete') + '">' +
+                        (c.hidden ? 'Restore' : 'Remove') + '</button></li>';
+                }).join('');
+            }).catch(function () { msg.textContent = 'Could not load comments.'; });
+    }
+    document.getElementById('load').addEventListener('click', load);
+    list.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-id]'); if (!b) return;
+        fetch('/api/engage', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': keyIn.value },
+            body: JSON.stringify({ action: b.getAttribute('data-act'), post: post(), id: b.getAttribute('data-id') }) })
+            .then(function (r) { return r.json(); }).then(function (j) { if (j.error) msg.textContent = j.error; load(); });
+    });
+})();
+</script>
+</body>
+</html>
