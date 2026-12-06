@@ -1,0 +1,9 @@
+{
+  "name": "besties-website",
+  "private": true,
+  "description": "Besties static site plus the /api/engage hearts and comments function",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "redis": "^4.7.0"
+  }
+}

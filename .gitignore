@@ -20,3 +20,6 @@ npm-debug.log
 
 # Raw source media (not used by the site)
 _originals/
+
+# Node
+node_modules/

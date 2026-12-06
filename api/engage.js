@@ -1,7 +1,8 @@
 /*
  * Besties hearts + comments API (Vercel serverless function).
- * Storage: Upstash Redis (Vercel Marketplace). Needs env vars:
- *   KV_REST_API_URL + KV_REST_API_TOKEN   (or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN)
+ * Storage: Redis. Needs ONE of these in Vercel env vars:
+ *   REDIS_URL (Redis Cloud, direct connection)  or
+ *   KV_REST_API_URL + KV_REST_API_TOKEN / UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN (Upstash REST)
  *   ADMIN_KEY   a long secret phrase, used only by admin-comments.html to delete comments
  *
  * GET  /api/engage?post=ID                     -> { hearts, liked, comments:[{id,name,text,ts}] }
@@ -15,21 +16,41 @@ const crypto = require('crypto');
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const REDIS_URL = process.env.REDIS_URL || process.env.KV_URL || '';
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
+const CONFIGURED = !!((URL_ && TOKEN) || REDIS_URL);
 
 const MAX_COMMENTS = 200;      // kept per post
 const SHOW_COMMENTS = 100;     // returned per post
 const REPORTS_TO_HIDE = 3;
 
+/* Direct Redis connection (Redis Cloud via REDIS_URL), reused between requests */
+let clientPromise = null;
+function getClient() {
+    if (!clientPromise) {
+        const { createClient } = require('redis');
+        const c = createClient({ url: REDIS_URL, socket: { connectTimeout: 5000, reconnectStrategy: false } });
+        c.on('error', function () { clientPromise = null; });
+        clientPromise = c.connect().then(function () { return c; }).catch(function (e) { clientPromise = null; throw e; });
+    }
+    return clientPromise;
+}
+
 async function redis(cmds) {
-    const r = await fetch(URL_ + '/pipeline', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
-        body: JSON.stringify(cmds)
-    });
-    if (!r.ok) throw new Error('storage ' + r.status);
-    const out = await r.json();
-    return out.map(function (x) { if (x.error) throw new Error(x.error); return x.result; });
+    if (URL_ && TOKEN) {
+        const r = await fetch(URL_ + '/pipeline', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
+            body: JSON.stringify(cmds)
+        });
+        if (!r.ok) throw new Error('storage ' + r.status);
+        const out = await r.json();
+        return out.map(function (x) { if (x.error) throw new Error(x.error); return x.result; });
+    }
+    const c = await getClient();
+    const results = [];
+    for (const cmd of cmds) results.push(await c.sendCommand(cmd.map(String)));
+    return results;
 }
 
 function visitorId(req) {
@@ -65,7 +86,7 @@ function clean(s) { return String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '
 
 module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
-    if (!URL_ || !TOKEN) return res.status(503).json({ error: 'Comments are not set up yet.' });
+    if (!CONFIGURED) return res.status(503).json({ error: 'Comments are not set up yet.' });
 
     try {
         const isAdmin = ADMIN_KEY.length >= 12 && req.headers['x-admin-key'] === ADMIN_KEY;
