@@ -2419,13 +2419,67 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         </div>
     </section>
 
-    <!-- Google Reviews (Trustindex widget) -->
+    <!-- Google Reviews (live from Google via /api/reviews) -->
     <section style="padding: 70px 20px; background: var(--light-gray); text-align: center;">
         <h2 style="font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">What Parents &amp; Besties Say</h2>
         <p style="font-size: 0.95rem; color: #666; margin-bottom: 2rem;">Real reviews from our community on Google.</p>
-        <div style="max-width: 1200px; margin: 0 auto; text-align: left;">
-            <script defer async src='https://cdn.trustindex.io/loader.js?f18cd008742120542b2632f629f'></script>
+        <style>
+.g-reviews { max-width: 1200px; margin: 0 auto; text-align: left; }
+.g-summary { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: -0.75rem 0 1.75rem; font-weight: 700; color: #14142b; }
+.g-summary a { color: inherit; text-decoration: none; }
+.g-summary a:hover { text-decoration: underline; }
+.g-stars { color: #FBBC04; letter-spacing: 2px; font-size: 1.1rem; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; }
+.g-card { background: white; border-radius: 14px; padding: 1.4rem; box-shadow: 0 4px 16px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 0.7rem; }
+.g-head { display: flex; align-items: center; gap: 0.75rem; }
+.g-head img, .g-initial { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+.g-initial { display: grid; place-items: center; background: linear-gradient(135deg, var(--besties-pink), var(--besties-purple)); color: white; font-weight: 700; }
+.g-name { font-weight: 700; color: #14142b; text-decoration: none; display: block; }
+a.g-name:hover { text-decoration: underline; }
+.g-when { font-size: 0.8rem; color: #888; }
+.g-text { color: #555; line-height: 1.65; font-size: 0.95rem; margin: 0; }
+.g-text.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.g-more { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--besties-pink); font-weight: 700; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.g-source { font-size: 0.75rem; color: #999; margin-top: auto; }
+        </style>
+        <div class="g-reviews" id="googleReviews" hidden>
+            <div class="g-summary" id="googleSummary"></div>
+            <div class="g-grid" id="googleGrid"></div>
         </div>
+        <script>
+(function () {
+    var box = document.getElementById('googleReviews');
+    if (!box) return;
+    function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+    function stars(n) { n = Math.round(n || 0); return '★★★★★'.slice(0, n) + '<span style="color:#ddd">' + '★★★★★'.slice(0, 5 - n) + '</span>'; }
+    function safeUrl(u) { return /^https:\/\//.test(u || '') ? u : ''; }
+    fetch('/api/reviews').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var list = (d.reviews || []).filter(function (v) { return v.text; });
+        if (!list.length) return;
+        var url = safeUrl(d.url);
+        document.getElementById('googleSummary').innerHTML =
+            '<span class="g-stars" aria-hidden="true">' + stars(d.rating) + '</span>' +
+            '<span>' + esc((d.rating || 0).toFixed(1)) + ' on Google</span>' +
+            (d.total ? (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' : '<span>') + '· ' + esc(d.total) + ' reviews' + (url ? '</a>' : '</span>') : '');
+        document.getElementById('googleGrid').innerHTML = list.map(function (v) {
+            var au = safeUrl(v.authorUrl), ph = safeUrl(v.photo);
+            var avatar = ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="g-initial">' + esc((v.author || '?').charAt(0)) + '</span>';
+            var name = au ? '<a class="g-name" href="' + esc(au) + '" target="_blank" rel="noopener">' + esc(v.author) + '</a>' : '<span class="g-name">' + esc(v.author) + '</span>';
+            return '<div class="g-card"><div class="g-head">' + avatar + '<div>' + name + '<span class="g-when">' + esc(v.when) + '</span></div></div>' +
+                '<div class="g-stars" role="img" aria-label="' + esc(v.rating) + ' out of 5 stars">' + stars(v.rating) + '</div>' +
+                '<p class="g-text clamp">' + esc(v.text) + '</p>' +
+                (v.text.length > 320 ? '<button type="button" class="g-more">Read more</button>' : '') +
+                '<div class="g-source">Posted on Google</div></div>';
+        }).join('');
+        box.addEventListener('click', function (e) {
+            if (!e.target.classList.contains('g-more')) return;
+            var t = e.target.previousElementSibling; t.classList.toggle('clamp');
+            e.target.textContent = t.classList.contains('clamp') ? 'Read more' : 'Show less';
+        });
+        box.hidden = false;
+    }).catch(function () {});
+})();
+        </script>
         <div style="margin-top: 2.5rem;">
             <p style="font-size: 1rem; color: #555; margin-bottom: 1rem;">Had a great time with Besties? We'd love to hear from you.</p>
             <a class="hover-pop" href="https://g.page/r/CU672mHuBEjDEAI/review" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">
