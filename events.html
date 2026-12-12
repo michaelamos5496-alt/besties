@@ -169,10 +169,18 @@ html {
 .events-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 480px));
-    justify-content: center;
+    justify-content: start;
     gap: 3rem;
     max-width: 1400px;
     margin: 0 auto;
+}
+
+/* A lone event fills the row: image left, details right on wide screens */
+.events-grid:has(> .event-card:only-child) { grid-template-columns: 1fr; max-width: 1200px; }
+@media (min-width: 900px) {
+    .event-card:only-child { flex-direction: row; }
+    .event-card:only-child .event-image { width: 45%; height: auto; min-height: 100%; flex-shrink: 0; }
+    .event-card:only-child .event-content { padding: 2.5rem 3rem; }
 }
 
 .event-card:target { box-shadow: 0 0 0 3px var(--besties-pink), 0 12px 30px rgba(255,107,157,0.25); }
@@ -613,13 +621,21 @@ html {
 
     <!-- Events -->
     <section class="events-section">
-        <div class="no-events" style="max-width: 640px; margin: 0 auto; text-align: center; background: white; border-radius: 20px; padding: clamp(2rem, 5vw, 3rem); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);">
-            <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">✨</div>
-            <h3 style="font-family: 'Fredoka', sans-serif; font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--dark-gray, #333); margin-bottom: 0.75rem;">No upcoming events right now</h3>
-            <p style="color: #666; line-height: 1.7; margin-bottom: 1.5rem;">We&rsquo;re planning what&rsquo;s next for the Besties. Join our WhatsApp Channel to be the first to know when the next event is announced, or catch up on what we&rsquo;ve been up to in our news.</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
-                <a class="hover-pop" href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener" style="display: inline-block; padding: 12px 28px; background: #25D366; color: white; border-radius: 8px; font-weight: 700; text-decoration: none;">💬 Join Our WhatsApp Channel</a>
-                <a class="hover-pop" href="news.html" style="display: inline-block; padding: 12px 28px; border: 2px solid var(--besties-pink, #FF6B9D); color: var(--besties-pink, #FF6B9D); border-radius: 8px; font-weight: 700; text-decoration: none;">Read the News</a>
+        <div class="events-grid" data-swipe>
+            <div class="event-card" id="gift-of-giving">
+                <img loading="lazy" decoding="async" src="assets/christmas-ornaments.webp" alt="A Besties Christmas: The Gift of Giving" class="event-image">
+                <div class="event-content">
+                    <div class="event-date">Christmas 2026 · Date to be announced</div>
+                    <h3>A Besties Christmas: The Gift of Giving 🎁</h3>
+                    <p class="event-caption" style="font-weight:700;color:var(--besties-pink);margin:0 0 0.5rem;">This Christmas, Besties is celebrating a different kind of Christmas.</p>
+                    <p class="event-description">Through A Besties Christmas: The Gift of Giving, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at House of Mercy through gifts, donations and a special Christmas celebration.</p>
+                    <p class="event-description">Join us as we teach our girls the joy of giving and the importance of making a difference in the lives of others. Sign up right here 👇🏾</p>
+                    <div class="vital">
+                        <div>🎄 <strong>With the children at House of Mercy</strong></div>
+                        <div>💰 <strong>GH₵350 per head</strong></div>
+                    </div>
+                    <div class="event-buttons"><a class="event-btn primary" href="https://wa.me/233248051774?text=Hi%20Besties!%20I%27d%20like%20to%20sign%20up%20for%20A%20Besties%20Christmas%20-%20The%20Gift%20of%20Giving%20(GH%E2%82%B5350%20per%20head)." target="_blank" rel="noopener">Sign Up Now!</a></div>
+                </div>
             </div>
         </div>
     </section>
