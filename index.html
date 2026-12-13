@@ -2123,7 +2123,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .sound-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* Gift of Giving announcement pop-up */
-#gogPopup { padding: 0; border: none; border-radius: 22px; width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: 0 30px 80px rgba(45, 53, 97, 0.35); background: #fff; }
+#gogPopup { position: fixed; inset: 0; margin: auto; height: fit-content; padding: 0; border: none; border-radius: 22px; width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: 0 30px 80px rgba(45, 53, 97, 0.35); background: #fff; }
 #gogPopup::backdrop { background: rgba(45, 30, 70, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 #gogPopup[open] { animation: gogIn 0.45s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes gogIn { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
