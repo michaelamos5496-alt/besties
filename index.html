@@ -2117,6 +2117,11 @@ html.splash-on, html.splash-on body { overflow: hidden; }
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+<style>
+.sound-btn { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem; padding: 8px 14px; border: none; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 700 0.85rem/1 'Montserrat', sans-serif; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.sound-btn:hover { background: var(--besties-pink, #FF6B9D); }
+.sound-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
 </head>
 <body>
     <div id="splash" role="status" aria-label="Loading Besties">
@@ -2258,7 +2263,10 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         <button type="button" class="happening-arrow happening-next" aria-label="Next update">&#8250;</button>
         <div class="happening-wrap" id="happeningWrap" data-swipe>
             <div class="happening-card" style="max-width: 900px; margin: 0 auto; background: white; border-radius: 20px; padding: clamp(1.75rem, 5vw, 2.75rem); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;">
-                <img loading="lazy" decoding="async" src="assets/become-bestie-christmas.webp" alt="Four cartoon Besties girls in Santa hats with presents" width="1200" height="937" style="flex: 1 1 220px; width: 100%; max-width: 280px; height: auto; border-radius: 14px; margin: 0 auto;">
+                <div style="position: relative; flex: 1 1 220px; width: 100%; max-width: 280px; margin: 0 auto;">
+                    <video src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" autoplay muted loop playsinline preload="auto" aria-label="A Besties Christmas: The Gift of Giving video" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border-radius: 14px;"></video>
+                    <button type="button" class="sound-btn" aria-pressed="false" onclick="var v=this.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();this.setAttribute('aria-pressed',String(!v.muted));this.innerHTML=v.muted?'&#128263; Tap for sound':'&#128266; Mute';">&#128263; Tap for sound</button>
+                </div>
                 <div class="happening-text" style="flex: 2 1 320px;">
                     <div style="display: inline-block; background: rgba(255,107,157,0.12); color: var(--besties-pink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;">Upcoming event &#127876;</div>
                     <h2 style="font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">A Besties Christmas: The Gift of Giving &#127873;</h2>
