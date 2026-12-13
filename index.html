@@ -2121,6 +2121,36 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .sound-btn { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem; padding: 8px 14px; border: none; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 700 0.85rem/1 'Montserrat', sans-serif; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .sound-btn:hover { background: var(--besties-pink, #FF6B9D); }
 .sound-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Gift of Giving announcement pop-up */
+#gogPopup { padding: 0; border: none; border-radius: 22px; width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: 0 30px 80px rgba(45, 53, 97, 0.35); background: #fff; }
+#gogPopup::backdrop { background: rgba(45, 30, 70, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#gogPopup[open] { animation: gogIn 0.45s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes gogIn { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
+.gog-pop { display: flex; align-items: stretch; }
+.gog-pop-media { position: relative; flex: 0 0 300px; background: #000; }
+.gog-pop-media video { display: block; width: 100%; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.gog-pop-text { flex: 1; padding: 2.5rem 2rem 2rem; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.gog-pop-tag { align-self: flex-start; background: rgba(255,107,157,0.12); color: var(--besties-pink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.9rem; }
+.gog-pop-text h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.2; color: var(--dark-gray); margin: 0 0 0.75rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset; }
+.gog-pop-text p { font-size: 0.95rem; color: #666; line-height: 1.7; margin: 0 0 0.6rem; }
+.gog-pop-price { font-weight: 800; color: var(--besties-pink); }
+.gog-pop-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.gog-pop-btns a { display: inline-block; padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.gog-pop-read { background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: #fff; }
+.gog-pop-later { border: 2px solid var(--besties-pink); color: var(--besties-pink); background: none; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 24px; border-radius: 8px; }
+.gog-pop-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(0,0,0,0.06); color: #333; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.gog-pop-close:hover { background: var(--besties-pink); color: #fff; }
+@media (max-width: 640px) {
+    .gog-pop { flex-direction: column; }
+    .gog-pop-media { flex: none; }
+    .gog-pop-media video { height: auto; max-height: 52dvh; }
+    .gog-pop-text { padding: 1.5rem 1.25rem 1.5rem; text-align: center; }
+    .gog-pop-tag { align-self: center; }
+    .gog-pop-btns { justify-content: center; }
+    .gog-pop-close { background: rgba(255,255,255,0.9); }
+}
+@media (prefers-reduced-motion: reduce) { #gogPopup[open] { animation: none; } }
 </style>
 </head>
 <body>
@@ -2890,5 +2920,45 @@ if (navbar) {
     <script src="button-hover.js" defer></script>
     <script src="assets/christmas.js" defer></script>
     <script src="assets/engage.js" defer></script>
+
+    <!-- Gift of Giving announcement pop-up -->
+    <dialog id="gogPopup" aria-labelledby="gogPopTitle">
+        <button type="button" class="gog-pop-close" aria-label="Close" data-gog-close>&times;</button>
+        <div class="gog-pop">
+            <div class="gog-pop-media">
+                <video src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" muted loop playsinline preload="none" aria-label="A Besties Christmas: The Gift of Giving video"></video>
+                <button type="button" class="sound-btn" aria-pressed="false" onclick="var v=this.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();this.setAttribute('aria-pressed',String(!v.muted));this.innerHTML=v.muted?'&#128263; Tap for sound':'&#128266; Mute';">&#128263; Tap for sound</button>
+            </div>
+            <div class="gog-pop-text">
+                <span class="gog-pop-tag">Upcoming event &#127876;</span>
+                <h2 id="gogPopTitle">A Besties Christmas: The Gift of Giving &#127873;</h2>
+                <p>This Christmas, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at <strong>House of Mercy</strong> through gifts, donations and a special celebration.</p>
+                <p><span class="gog-pop-price">GH&#8373;400 per head</span>, including shirt, transport &amp; feeding. Limited slots!</p>
+                <div class="gog-pop-btns">
+                    <a class="gog-pop-read hover-pop" href="news-gift-of-giving.html">Read More</a>
+                    <button type="button" class="gog-pop-later" data-gog-close>Close</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <script>
+(function () {
+    var d = document.getElementById('gogPopup');
+    if (!d || typeof d.showModal !== 'function') return;
+    try { if (sessionStorage.getItem('gogPopupSeen')) return; } catch (e) {}
+    var v = d.querySelector('video');
+    function close() { d.close(); }
+    d.addEventListener('close', function () { v.pause(); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.hasAttribute('data-gog-close')) close(); });
+    function open() {
+        if (document.documentElement.classList.contains('splash-on') || document.querySelector('dialog[open]')) { setTimeout(open, 1000); return; }
+        try { sessionStorage.setItem('gogPopupSeen', '1'); } catch (e) {}
+        d.showModal();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function start() { setTimeout(open, 7000); }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+    </script>
 </body>
 </html>
