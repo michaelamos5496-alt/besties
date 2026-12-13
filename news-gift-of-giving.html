@@ -31,6 +31,11 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="assets/site-nav.css">
+<style>
+.sound-btn { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem; padding: 8px 14px; border: none; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 700 0.85rem/1 'Montserrat', sans-serif; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.sound-btn:hover { background: var(--besties-pink, #FF6B9D); }
+.sound-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
 </head>
 <body>
     <nav class="nav-bar site-bar" aria-label="Main">
@@ -56,7 +61,10 @@
         <p class="article-lead">This Christmas, Besties is celebrating a different kind of Christmas.</p>
     </header>
 
-    <video class="article-image" src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" width="1200" height="937" controls playsinline preload="metadata" aria-label="A Besties Christmas: The Gift of Giving video" style="background:#000;" onplay="this.style.objectFit='contain';this.style.aspectRatio='9 / 16';this.style.width='min(420px, calc(100% - 40px))'"></video>
+    <div style="position:relative;width:min(420px, calc(100% - 40px));margin:-28px auto 0;">
+        <video src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" autoplay muted loop playsinline preload="auto" aria-label="A Besties Christmas: The Gift of Giving video" style="display:block;width:100%;aspect-ratio:9 / 16;object-fit:cover;background:#000;border-radius:18px;box-shadow:0 18px 40px rgba(45, 53, 97, 0.25);"></video>
+        <button type="button" class="sound-btn" aria-pressed="false" onclick="var v=this.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();this.setAttribute('aria-pressed',String(!v.muted));this.innerHTML=v.muted?'&#128263; Tap for sound':'&#128266; Mute';">&#128263; Tap for sound</button>
+    </div>
 
     <article class="article-body">
 <p>Through <strong>A Besties Christmas: The Gift of Giving</strong>, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at <strong>House of Mercy</strong> through gifts, donations and a special Christmas celebration.</p>

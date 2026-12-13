@@ -209,8 +209,12 @@ html {
     display: block;
 }
 
-.event-video { height: auto; aspect-ratio: 1200 / 937; background: #000; }
-.event-video.playing { aspect-ratio: 9 / 16; object-fit: contain; }
+.event-video { height: auto; aspect-ratio: 4 / 5; background: #000; }
+#gift-of-giving { position: relative; }
+.sound-btn { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem; padding: 8px 14px; border: none; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 700 0.85rem/1 'Montserrat', sans-serif; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.sound-btn:hover { background: var(--besties-pink, #FF6B9D); }
+.sound-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
 
 .event-content {
     padding: 2rem;
@@ -626,7 +630,8 @@ html {
     <section class="events-section">
         <div class="events-grid" data-swipe>
             <div class="event-card" id="gift-of-giving">
-                <video class="event-image event-video" src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" controls playsinline preload="none" aria-label="A Besties Christmas: The Gift of Giving video" onplay="this.classList.add('playing')"></video>
+                <video class="event-image event-video" src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" autoplay muted loop playsinline preload="auto" aria-label="A Besties Christmas: The Gift of Giving video"></video>
+                <button type="button" class="sound-btn" aria-pressed="false" onclick="var v=this.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();this.setAttribute('aria-pressed',String(!v.muted));this.innerHTML=v.muted?'&#128263; Tap for sound':'&#128266; Mute';">&#128263; Tap for sound</button>
                 <div class="event-content">
                     <div class="event-date">Christmas 2026 · Date to be announced</div>
                     <h3>A Besties Christmas: The Gift of Giving 🎁</h3>
