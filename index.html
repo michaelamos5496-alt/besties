@@ -1990,7 +1990,6 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .cd-hero span { font-size: clamp(0.6rem, 1.6vw, 0.8rem); }
 .hero-wonderland-link { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem; color: #e8203a; letter-spacing: 0.02em; }
 .hero-countdown-pill:hover .hero-wonderland-link { text-decoration: underline; }
-.cd-soon { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--besties-pink); }
 .cd-done { font-weight: 700; color: var(--besties-pink); margin: 0.9rem 0 0.4rem; }
 
 /* Homepage hero: clean white layout, headline block on top, group photo full-bleed at the bottom */
@@ -2215,14 +2214,14 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         <img src="assets/besties-logo-christmas-480.webp" alt="Besties" class="hero-logo">
         <div class="hero-content">
             <p class="hero-subtitle">EMPOWERING GIRLS TO SHINE</p>
-            <!-- Gift of Giving pill. Once the date is set, swap the cd-soon line for a countdown:
-                 <div class="cd cd-hero" data-countdown="YYYY-MM-DDTHH:MM:00Z" data-done="It's Gift of Giving day! 🎁" role="timer" aria-label="Countdown to The Gift of Giving">
-                     <div><b data-u="d">00</b><span>Days</span></div><div><b data-u="h">00</b><span>Hours</span></div>
-                     <div><b data-u="m">00</b><span>Mins</span></div><div><b data-u="s">00</b><span>Secs</span></div>
-                 </div> -->
             <a class="hero-countdown-pill" href="news-gift-of-giving.html">
-                <span class="hero-countdown-label">🎁 A Besties Christmas: The Gift of Giving</span>
-                <span class="cd-soon">Date coming soon &middot; <u>Find out more</u></span>
+                <span class="hero-countdown-label">🎁 Countdown to The Gift of Giving &middot; Sat 26 Dec</span>
+                <div class="cd cd-hero" data-countdown="2026-12-26T00:00:00Z" data-done="It's Gift of Giving day! 🎁" role="timer" aria-label="Countdown to The Gift of Giving, Saturday 26 December">
+                    <div><b data-u="d">00</b><span>Days</span></div>
+                    <div><b data-u="h">00</b><span>Hours</span></div>
+                    <div><b data-u="m">00</b><span>Mins</span></div>
+                    <div><b data-u="s">00</b><span>Secs</span></div>
+                </div>
             </a>
             <div class="hero-ctas">
                 <a href="events.html" class="hero-cta-btn">Our Events</a>
@@ -2282,7 +2281,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                 <div class="happening-text" style="flex: 2 1 320px;">
                     <div style="display: inline-block; background: rgba(255,107,157,0.12); color: var(--besties-pink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;">Upcoming event &#127876;</div>
                     <h2 style="font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">A Besties Christmas: The Gift of Giving &#127873;</h2>
-                    <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 1.25rem;">This Christmas, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at <strong>House of Mercy</strong> through gifts, donations and a special celebration. <span style="font-weight: 800; color: var(--besties-pink);">GH&#8373;400 per head, including shirt, transport &amp; feeding. Limited slots!</span></p>
+                    <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 1.25rem;">This Christmas, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at <strong>House of Mercy</strong> through gifts, donations and a special celebration. <span style="font-weight: 800; color: var(--besties-pink);">Saturday 26 December &middot; GH&#8373;400 per head, including shirt, transport &amp; feeding. Limited slots!</span></p>
                     <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: auto;">
                         <a class="hover-pop" href="https://wa.me/233248051774?text=Hi%20Besties!%20I%27d%20like%20to%20sign%20up%20for%20A%20Besties%20Christmas%20-%20The%20Gift%20of%20Giving%20(GH%E2%82%B5400%20per%20head)." target="_blank" rel="noopener" data-signup style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Sign Up Now!</a>
                         <a class="hover-pop" href="https://wa.me/233248051774?text=Hi%20Besties!%20I%27d%20like%20to%20donate%20to%20A%20Besties%20Christmas%20-%20The%20Gift%20of%20Giving%20for%20the%20children%20at%20House%20of%20Mercy." target="_blank" rel="noopener" data-donate style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-purple) 0%, var(--besties-pink) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Donate &#128157;</a>

@@ -59,7 +59,7 @@
         signup: '<div class="dn-body">' +
             '<h2 id="dlg-signup-title">Join A Besties Christmas 🎄</h2>' +
             '<p>Spend this Christmas giving back with the children at <strong>House of Mercy</strong>: gifts, games and a special celebration together.</p>' +
-            '<ul class="su-chips"><li class="su-price">GH&#8373;400 per head</li><li>Shirt, transport &amp; feeding</li><li>Date to be announced</li><li>Limited slots</li></ul>' +
+            '<ul class="su-chips"><li class="su-price">GH&#8373;400 per head</li><li>Shirt, transport &amp; feeding</li><li>Sat 26 December</li><li>Limited slots</li></ul>' +
             '<div class="su-give"><p>🎁 <strong>Make it extra special:</strong> every Bestie is welcome to bring a little something for the children, like groceries, toiletries, toys or clothes. Can&rsquo;t make it? You can still give.</p>' +
             '<button type="button" data-open-donate>See what you can donate &rarr;</button></div>' +
             '<div class="dn-btns"><a class="dn-wa" target="_blank" rel="noopener">Sign Up on WhatsApp</a>' +
