@@ -1990,6 +1990,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .cd-hero span { font-size: clamp(0.6rem, 1.6vw, 0.8rem); }
 .hero-wonderland-link { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem; color: #e8203a; letter-spacing: 0.02em; }
 .hero-countdown-pill:hover .hero-wonderland-link { text-decoration: underline; }
+.cd-soon { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--besties-pink); }
 .cd-done { font-weight: 700; color: var(--besties-pink); margin: 0.9rem 0 0.4rem; }
 
 /* Homepage hero: clean white layout, headline block on top, group photo full-bleed at the bottom */
@@ -2111,6 +2112,16 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .featured-actions-section { padding: 60px 20px 40px; }
 @media (max-width: 768px) { .featured-image { display: block; height: auto; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); } }
 /* Consistent section headings */
+/* Questions & Kind Words: tabs + contact card */
+.qk-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 auto 2rem; padding: 5px; width: fit-content; max-width: 100%; background: #fff; border-radius: 999px; box-shadow: 0 4px 16px rgba(255, 107, 157, 0.12); }
+.qk-tabs button { border: 0; background: none; padding: 10px 22px; border-radius: 999px; font: 700 0.95rem 'Montserrat', sans-serif; color: #5b3a78; cursor: pointer; }
+.qk-tabs button[aria-selected="true"] { background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: #fff; }
+.qk-tabs button:focus-visible { outline: 3px solid var(--besties-purple); outline-offset: 2px; }
+.qk-panel { text-align: center; }
+.qk-talk { max-width: 760px; margin: 3rem auto 0; padding: clamp(1.75rem, 5vw, 2.5rem); border-radius: 20px; text-align: center; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: #fff; }
+.qk-talk h3 { font-size: clamp(1.4rem, 4vw, 1.8rem); margin: 0 0 0.6rem; color: #fff; }
+.qk-talk p { color: rgba(255, 255, 255, 0.95); line-height: 1.7; margin: 0 0 1.4rem; }
+.qk-talk .btn { background: #fff; color: var(--besties-pink); border: 2px solid #fff; font-weight: 700; padding: 12px 36px; text-decoration: none; }
 .faq-section h2 { color: var(--dark-gray); background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset; }
     </style>
     <link rel="stylesheet" href="assets/engage.css">
@@ -2122,35 +2133,6 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .sound-btn:hover { background: var(--besties-pink, #FF6B9D); }
 .sound-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* Gift of Giving announcement pop-up */
-#gogPopup { position: fixed; inset: 0; margin: auto; height: fit-content; padding: 0; border: none; border-radius: 22px; width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: 0 30px 80px rgba(45, 53, 97, 0.35); background: #fff; }
-#gogPopup::backdrop { background: rgba(45, 30, 70, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-#gogPopup[open] { animation: gogIn 0.45s cubic-bezier(.2, .9, .3, 1.2); }
-@keyframes gogIn { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
-.gog-pop { display: flex; align-items: stretch; }
-.gog-pop-media { position: relative; flex: 0 0 300px; background: #000; }
-.gog-pop-media video { display: block; width: 100%; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
-.gog-pop-text { flex: 1; padding: 2.5rem 2rem 2rem; display: flex; flex-direction: column; justify-content: center; text-align: left; }
-.gog-pop-tag { align-self: flex-start; background: rgba(255,107,157,0.12); color: var(--besties-pink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.9rem; }
-.gog-pop-text h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.2; color: var(--dark-gray); margin: 0 0 0.75rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset; }
-.gog-pop-text p { font-size: 0.95rem; color: #666; line-height: 1.7; margin: 0 0 0.6rem; }
-.gog-pop-price { font-weight: 800; color: var(--besties-pink); }
-.gog-pop-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-.gog-pop-btns a { display: inline-block; padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none; }
-.gog-pop-read { background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: #fff; }
-.gog-pop-later { border: 2px solid var(--besties-pink); color: var(--besties-pink); background: none; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 24px; border-radius: 8px; }
-.gog-pop-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(0,0,0,0.06); color: #333; font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.gog-pop-close:hover { background: var(--besties-pink); color: #fff; }
-@media (max-width: 640px) {
-    .gog-pop { flex-direction: column; }
-    .gog-pop-media { flex: none; }
-    .gog-pop-media video { height: auto; max-height: 52dvh; }
-    .gog-pop-text { padding: 1.5rem 1.25rem 1.5rem; text-align: center; }
-    .gog-pop-tag { align-self: center; }
-    .gog-pop-btns { justify-content: center; }
-    .gog-pop-close { background: rgba(255,255,255,0.9); }
-}
-@media (prefers-reduced-motion: reduce) { #gogPopup[open] { animation: none; } }
 </style>
 </head>
 <body>
@@ -2233,15 +2215,15 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         <img src="assets/besties-logo-christmas-480.webp" alt="Besties" class="hero-logo">
         <div class="hero-content">
             <p class="hero-subtitle">EMPOWERING GIRLS TO SHINE</p>
-            <div class="hero-countdown-pill">
-                <div class="hero-countdown-label">🎄 Countdown to Christmas 🎁</div>
-                <div class="cd cd-hero" data-countdown="2026-12-25T00:00:00Z" data-done="Merry Christmas, Besties! 🎄❤️" role="timer" aria-label="Countdown to Christmas Day">
-                    <div><b data-u="d">00</b><span>Days</span></div>
-                    <div><b data-u="h">00</b><span>Hours</span></div>
-                    <div><b data-u="m">00</b><span>Mins</span></div>
-                    <div><b data-u="s">00</b><span>Secs</span></div>
-                </div>
-            </div>
+            <!-- Gift of Giving pill. Once the date is set, swap the cd-soon line for a countdown:
+                 <div class="cd cd-hero" data-countdown="YYYY-MM-DDTHH:MM:00Z" data-done="It's Gift of Giving day! 🎁" role="timer" aria-label="Countdown to The Gift of Giving">
+                     <div><b data-u="d">00</b><span>Days</span></div><div><b data-u="h">00</b><span>Hours</span></div>
+                     <div><b data-u="m">00</b><span>Mins</span></div><div><b data-u="s">00</b><span>Secs</span></div>
+                 </div> -->
+            <a class="hero-countdown-pill" href="news-gift-of-giving.html">
+                <span class="hero-countdown-label">🎁 A Besties Christmas: The Gift of Giving</span>
+                <span class="cd-soon">Date coming soon &middot; <u>Find out more</u></span>
+            </a>
             <div class="hero-ctas">
                 <a href="events.html" class="hero-cta-btn">Our Events</a>
                 <a href="https://whatsapp.com/channel/0029VbBtrms2P59lqY3Bn42o" target="_blank" rel="noopener" class="hero-cta-btn hero-cta-btn-whatsapp">💬 Join Our Community</a>
@@ -2302,7 +2284,8 @@ html.splash-on, html.splash-on body { overflow: hidden; }
                     <h2 style="font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">A Besties Christmas: The Gift of Giving &#127873;</h2>
                     <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 1.25rem;">This Christmas, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at <strong>House of Mercy</strong> through gifts, donations and a special celebration. <span style="font-weight: 800; color: var(--besties-pink);">GH&#8373;400 per head, including shirt, transport &amp; feeding. Limited slots!</span></p>
                     <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: auto;">
-                        <a class="hover-pop" href="https://wa.me/233248051774?text=Hi%20Besties!%20I%27d%20like%20to%20sign%20up%20for%20A%20Besties%20Christmas%20-%20The%20Gift%20of%20Giving%20(GH%E2%82%B5400%20per%20head)." target="_blank" rel="noopener" style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Sign Up Now!</a>
+                        <a class="hover-pop" href="https://wa.me/233248051774?text=Hi%20Besties!%20I%27d%20like%20to%20sign%20up%20for%20A%20Besties%20Christmas%20-%20The%20Gift%20of%20Giving%20(GH%E2%82%B5400%20per%20head)." target="_blank" rel="noopener" data-signup style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Sign Up Now!</a>
+                        <a class="hover-pop" href="https://wa.me/233248051774?text=Hi%20Besties!%20I%27d%20like%20to%20donate%20to%20A%20Besties%20Christmas%20-%20The%20Gift%20of%20Giving%20for%20the%20children%20at%20House%20of%20Mercy." target="_blank" rel="noopener" data-donate style="display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--besties-purple) 0%, var(--besties-pink) 100%); color: white; border-radius: 6px; font-weight: 700; text-decoration: none;">Donate &#128157;</a>
                         <a class="hover-pop" href="news-gift-of-giving.html" style="display: inline-block; padding: 12px 28px; border: 2px solid var(--besties-pink); color: var(--besties-pink); border-radius: 6px; font-weight: 700; text-decoration: none;">Read More</a>
                     </div>
                     <div class="eg" data-post="gift-of-giving" hidden></div>
@@ -2478,10 +2461,16 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         </div>
     </section>
 
-    <!-- Google Reviews (live from Google via /api/reviews) -->
-    <section style="padding: 70px 20px; background: var(--light-gray); text-align: center;">
-        <h2 style="font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--dark-gray); margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">What Parents &amp; Besties Say</h2>
-        <p style="font-size: 0.95rem; color: #666; margin-bottom: 2rem;">Real reviews from our community on Google.</p>
+    <!-- Reviews + FAQ + contact, in one tabbed section -->
+    <section class="faq-section qk-section" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+            <h2 id="faq-heading">Questions &amp; Kind Words</h2>
+            <p class="faq-intro">Hear from our community and find answers about becoming a Bestie.</p>
+            <div class="qk-tabs" role="tablist" aria-label="Reviews and FAQs">
+                <button type="button" role="tab" id="qkTabReviews" aria-controls="qkReviews" aria-selected="true">What People Say</button>
+                <button type="button" role="tab" id="qkTabFaq" aria-controls="qkFaq" aria-selected="false" tabindex="-1">FAQs</button>
+            </div>
+            <div class="qk-panel" id="qkReviews" role="tabpanel" aria-labelledby="qkTabReviews">
         <style>
 .g-reviews { max-width: 1200px; margin: 0 auto; text-align: left; }
 .g-summary { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: -0.75rem 0 1.75rem; font-weight: 700; color: #14142b; }
@@ -2546,15 +2535,9 @@ a.g-name:hover { text-decoration: underline; }
                 Leave Us a Google Review
             </a>
         </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-        <div class="container">
-            <h2 id="faq-heading">Frequently Asked Questions</h2>
-            <p class="faq-intro">Everything you may want to know about becoming a Bestie.</p>
-            <button type="button" class="faq-toggle-btn" id="faqToggleBtn" aria-expanded="false" aria-controls="faqList">View FAQs ▾</button>
-            <div class="faq-list" id="faqList" hidden>
+            </div>
+            <div class="qk-panel" id="qkFaq" role="tabpanel" aria-labelledby="qkTabFaq" hidden>
+            <div class="faq-list" id="faqList">
                 <details class="faq-question">
                     <summary>What is the Besties Club?</summary>
                     <p class="faq-answer">Besties is a growing community where girls build confidence, make real friendships and discover who they are through creativity, learning and meaningful experiences.</p>
@@ -2589,17 +2572,38 @@ a.g-name:hover { text-decoration: underline; }
                     <p class="faq-answer">Right now, our experiences are created for girls aged 8–12. We are growing with our Besties and plan to welcome more age groups as the community grows.</p>
                 </details>
             </div>
+            </div>
+            <div class="qk-talk">
+                <h3>Have Questions? Let&rsquo;s Talk</h3>
+                <p>Whether it&rsquo;s about camps, events, partnerships, or just saying hi, we&rsquo;d love to hear from you.</p>
+                <a href="contact.html" class="btn">Contact Us</a>
+            </div>
         </div>
-    </section>
-
-
-    <!-- Contact CTA Section -->
-    <section style="background: linear-gradient(135deg, var(--besties-pink) 0%, var(--besties-purple) 100%); padding: 80px 20px; text-align: center;">
-        <div style="max-width: 700px; margin: 0 auto;">
-            <h2 style="font-size: clamp(1.8rem, 5vw, 2.5rem); color: white; margin-bottom: 1.5rem; background: none; -webkit-text-fill-color: unset; text-fill-color: unset; -webkit-background-clip: unset; background-clip: unset;">Have Questions? Let's Talk</h2>
-            <p style="font-size: 1.05rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 2rem; line-height: 1.8;">Whether it's about camps, events, partnerships, or just saying hi — we'd love to hear from you. Reach out and let's connect.</p>
-            <a href="contact.html" class="btn" style="background: white; color: var(--besties-pink); border: 2px solid white; font-weight: 700; padding: 14px 40px; text-decoration: none;">Contact Us</a>
-        </div>
+        <script>
+(function () {
+    var tabs = [document.getElementById('qkTabReviews'), document.getElementById('qkTabFaq')];
+    function select(i, focus) {
+        tabs.forEach(function (t, j) {
+            var on = i === j;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i); });
+        t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); select(1 - i, true); }
+        });
+    });
+    // The nav's FAQ links point at #faq: open the FAQ tab when they're used.
+    function fromHash() { if (location.hash === '#faq') select(1); }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    document.querySelectorAll('a[href="#faq"]').forEach(function (a) { a.addEventListener('click', function () { select(1); }); });
+})();
+        </script>
     </section>
 
     <!-- Footer -->
@@ -2705,20 +2709,6 @@ a.g-name:hover { text-decoration: underline; }
 })();
     </script>
     <script>
-// FAQ toggle
-
-const faqToggleBtn = document.getElementById('faqToggleBtn');
-const faqList = document.getElementById('faqList');
-
-if (faqToggleBtn && faqList) {
-    faqToggleBtn.addEventListener('click', function() {
-        const willShow = faqList.hidden;
-        faqList.hidden = !willShow;
-        faqToggleBtn.setAttribute('aria-expanded', String(willShow));
-        faqToggleBtn.textContent = willShow ? 'Hide FAQs ▴' : 'View FAQs ▾';
-    });
-}
-
 // Navigation
 
 const hamburgerMenu = document.getElementById('hamburgerMenu');
@@ -2920,45 +2910,7 @@ if (navbar) {
     <script src="button-hover.js" defer></script>
     <script src="assets/christmas.js" defer></script>
     <script src="assets/engage.js" defer></script>
+    <script src="assets/donate.js" defer></script>
 
-    <!-- Gift of Giving announcement pop-up -->
-    <dialog id="gogPopup" aria-labelledby="gogPopTitle">
-        <button type="button" class="gog-pop-close" aria-label="Close" data-gog-close>&times;</button>
-        <div class="gog-pop">
-            <div class="gog-pop-media">
-                <video src="assets/gift-of-giving.mp4" poster="assets/become-bestie-christmas.webp" muted loop playsinline preload="none" aria-label="A Besties Christmas: The Gift of Giving video"></video>
-                <button type="button" class="sound-btn" aria-pressed="false" onclick="var v=this.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();this.setAttribute('aria-pressed',String(!v.muted));this.innerHTML=v.muted?'&#128263; Tap for sound':'&#128266; Mute';">&#128263; Tap for sound</button>
-            </div>
-            <div class="gog-pop-text">
-                <span class="gog-pop-tag">Upcoming event &#127876;</span>
-                <h2 id="gogPopTitle">A Besties Christmas: The Gift of Giving &#127873;</h2>
-                <p>This Christmas, we&rsquo;re bringing our girls together to share the spirit of Christmas with the children at <strong>House of Mercy</strong> through gifts, donations and a special celebration.</p>
-                <p><span class="gog-pop-price">GH&#8373;400 per head</span>, including shirt, transport &amp; feeding. Limited slots!</p>
-                <div class="gog-pop-btns">
-                    <a class="gog-pop-read hover-pop" href="news-gift-of-giving.html">Read More</a>
-                    <button type="button" class="gog-pop-later" data-gog-close>Close</button>
-                </div>
-            </div>
-        </div>
-    </dialog>
-    <script>
-(function () {
-    var d = document.getElementById('gogPopup');
-    if (!d || typeof d.showModal !== 'function') return;
-    try { if (sessionStorage.getItem('gogPopupSeen')) return; } catch (e) {}
-    var v = d.querySelector('video');
-    function close() { d.close(); }
-    d.addEventListener('close', function () { v.pause(); });
-    d.addEventListener('click', function (e) { if (e.target === d || e.target.hasAttribute('data-gog-close')) close(); });
-    function open() {
-        if (document.documentElement.classList.contains('splash-on') || document.querySelector('dialog[open]')) { setTimeout(open, 1000); return; }
-        try { sessionStorage.setItem('gogPopupSeen', '1'); } catch (e) {}
-        d.showModal();
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-    }
-    function start() { setTimeout(open, 7000); }
-    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
-})();
-    </script>
 </body>
 </html>

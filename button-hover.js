@@ -1,6 +1,4 @@
-// Elastic hover for buttons: springy scale-up on enter, quicker eased settle on leave.
-// Mirrors the GSAP easeReverse demo (elastic.out(1.2, 0.3), exit at 2.5x) using a
-// plain tween back to 1, since the site runs GSAP 3.12.5 which has no easeReverse.
+// Subtle hover for buttons: a small, quick lift on enter and an eased settle on leave.
 (function () {
     var SELECTOR = [
         '.btn', '.cta-btn', '.hero-cta-btn', '.event-btn', '.featured-btn',
@@ -12,8 +10,8 @@
         '.video-mute-btn', '.qty-btn', '.footer-social-icon', '.send',
         '.hover-pop', '.faq-toggle-btn', '.zc-btn'
     ].join(',');
-    var ENTER_DURATION = 1.2;
-    var EXIT_SPEED = 2.5;
+    var ENTER_DURATION = 0.35;
+    var EXIT_SPEED = 1.4;
 
     if (!window.matchMedia('(hover: hover)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -36,9 +34,8 @@
         document.addEventListener('mouseover', function (e) {
             var btn = target(e.target);
             if (!btn || btn.contains(e.relatedTarget)) return;
-            // Wide buttons would spill past their container at 1.35x.
-            var scale = btn.offsetWidth > 220 ? 1.06 : 1.35;
-            gsap.to(btn, { scale: scale, y: 0, duration: ENTER_DURATION, ease: 'elastic.out(1.2, 0.3)', overwrite: 'auto' });
+            var scale = btn.offsetWidth > 220 ? 1.03 : 1.06;
+            gsap.to(btn, { scale: scale, y: 0, duration: ENTER_DURATION, ease: 'back.out(1.6)', overwrite: 'auto' });
         });
 
         document.addEventListener('mouseout', function (e) {
