@@ -10,7 +10,9 @@
  * POST /api/engage  {action:'comment', post, name, text}
  * POST /api/engage  {action:'report', post, id} -> hides a comment after 3 reports
  * POST /api/engage  {action:'delete', post, id} with header x-admin-key
- * POST /api/engage  {action:'reply', post, id, text}   with header x-admin-key -> adds an official Besties reply under comment id
+ * POST /api/engage  {action:'reply', post, id, name, text} -> adds a reply under comment id (same filters as comments)
+ *                    with header x-admin-key the reply is an official Besties reply (no name needed)
+ * POST /api/engage  {action:'report', post, id, rid}   -> report a reply (hidden after 3 reports)
  * POST /api/engage  {action:'unreply', post, id, rid}  with header x-admin-key -> removes that reply
  * POST /api/engage  {action:'comment', post, text, official:true} with header x-admin-key -> top-level comment as Besties
  * GET  /api/engage?admin=1&post=ID             with header x-admin-key -> all comments incl. hidden
@@ -111,8 +113,11 @@ module.exports = async function handler(req, res) {
             else if (rep && typeof rep === 'object') Object.assign(replies, rep);
             let comments = (raw || []).map(function (j) { try { return JSON.parse(j); } catch (e) { return null; } }).filter(Boolean);
             comments.forEach(function (c) { if (replies[c.id]) { try { c.replies = JSON.parse(replies[c.id]); } catch (e) {} } });
-            if (isAdmin && req.query.admin) comments = comments.map(function (c) { c.hidden = hid.has(c.id); return c; });
-            else comments = comments.filter(function (c) { return !hid.has(c.id); });
+            if (isAdmin && req.query.admin) comments = comments.map(function (c) { c.hidden = hid.has(c.id); (c.replies || []).forEach(function (r) { r.hidden = hid.has(r.id); }); return c; });
+            else comments = comments.filter(function (c) { return !hid.has(c.id); }).map(function (c) {
+                if (c.replies) c.replies = c.replies.filter(function (r) { return !hid.has(r.id); });
+                return c;
+            });
             return res.status(200).json({ hearts: hearts || 0, liked: !!liked, admin: isAdmin, comments: comments.reverse() });
         }
 
@@ -151,7 +156,7 @@ module.exports = async function handler(req, res) {
         }
 
         if (body.action === 'report') {
-            const id = String(body.id || '');
+            const id = String(body.rid || body.id || '');
             if (!/^[a-f0-9]{12}$/.test(id)) return res.status(400).json({ error: 'Bad comment.' });
             const [added] = await redis([['SADD', 'reporters:' + id, vid], ['EXPIRE', 'reporters:' + id, 60 * 60 * 24 * 90]]);
             if (added) {
@@ -170,7 +175,7 @@ module.exports = async function handler(req, res) {
         }
 
         if (body.action === 'reply' || body.action === 'unreply') {
-            if (!isAdmin) return res.status(403).json({ error: 'Not allowed.' });
+            if (body.action === 'unreply' && !isAdmin) return res.status(403).json({ error: 'Not allowed.' });
             const id = String(body.id || '');
             if (!/^[a-f0-9]{12}$/.test(id)) return res.status(400).json({ error: 'Bad comment.' });
             const [cur] = await redis([['HGET', 'replies:' + post, id]]);
@@ -179,15 +184,27 @@ module.exports = async function handler(req, res) {
             if (!Array.isArray(list)) list = [];
             let reply = null;
             if (body.action === 'reply') {
-                const text = clean(body.text).slice(0, 500);
-                if (!text) return res.status(422).json({ error: 'Please write a reply.' });
-                reply = { id: crypto.randomBytes(6).toString('hex'), text: text, ts: Date.now() };
-                list.push(reply); list = list.slice(-20);
+                if (isAdmin && body.official !== false) {
+                    const text = clean(body.text).slice(0, 500);
+                    if (!text) return res.status(422).json({ error: 'Please write a reply.' });
+                    reply = { id: crypto.randomBytes(6).toString('hex'), name: 'Besties', official: true, text: text, ts: Date.now() };
+                } else {
+                    const name = clean(body.name).slice(0, 40);
+                    const text = clean(body.text).slice(0, 400);
+                    const why = problem(name, text);
+                    if (why) return res.status(422).json({ error: why });
+                    const [n] = await redis([['INCR', 'rl:' + vid], ['EXPIRE', 'rl:' + vid, 600, 'NX']]);
+                    if (n > 3) return res.status(429).json({ error: 'You\u2019re commenting very fast. Please wait a few minutes.' });
+                    reply = { id: crypto.randomBytes(6).toString('hex'), name: name, text: text, ts: Date.now() };
+                }
+                list.push(reply); list = list.slice(-50);
             } else {
                 list = list.filter(function (r) { return r.id !== String(body.rid || ''); });
             }
             await redis([list.length ? ['HSET', 'replies:' + post, id, JSON.stringify(list)] : ['HDEL', 'replies:' + post, id]]);
-            return res.status(200).json({ ok: true, reply: reply, replies: list });
+            const [hiddenNow] = await redis([['SMEMBERS', 'hidden:' + post]]);
+            const hidNow = new Set(hiddenNow || []);
+            return res.status(200).json({ ok: true, reply: reply, replies: list.filter(function (r) { return !hidNow.has(r.id); }) });
         }
 
         return res.status(400).json({ error: 'Unknown action.' });

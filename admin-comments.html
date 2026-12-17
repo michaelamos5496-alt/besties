@@ -29,7 +29,7 @@
 <body>
 <main>
     <h1>Comments admin</h1>
-    <p class="sub">To reply to comments, enter your admin key here once, then open the post on the website: a Reply link shows under every comment (only on your device). Use this page to remove comments. Hidden comments (removed, or reported by 3 people) are faded and can be restored.</p>
+    <p class="sub">Remove any comment or reply from the website. (Tip: after entering your admin key here, your replies on the website show as Besties with a pink tick.) Hidden comments (removed, or reported by 3 people) are faded and can be restored.</p>
     <div class="row">
         <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" aria-label="Admin key">
     </div>
@@ -62,7 +62,11 @@
                 list.innerHTML = j.comments.slice().reverse().map(function (c) {
                     return '<li class="' + (c.hidden ? 'off' : '') + '"><p><strong>' + esc(c.name) + '</strong> ' + esc(c.text) +
                         '<small>' + new Date(c.ts).toLocaleString() + (c.hidden ? ' · hidden' : '') + '</small>' +
-                        (c.replies || []).map(function (r) { return '<span class="said" style="display:block"><strong>Besties:</strong> ' + esc(r.text) + '</span>'; }).join('') + '</p>' +
+                        (c.replies || []).map(function (r) {
+                            return '<span class="said" style="display:block' + (r.hidden ? ';opacity:.5' : '') + '"><strong>' + esc(r.name || 'Besties') + ':</strong> ' + esc(r.text) +
+                                (r.hidden ? ' <small style="display:inline">(hidden by reports)</small>' : '') +
+                                ' <button type="button" class="ghost" style="padding:2px 8px;font-size:.8rem" data-id="' + c.id + '" data-rid="' + r.id + '" data-act="unreply">Remove reply</button></span>';
+                        }).join('') + '</p>' +
                         '<button type="button" class="' + (c.hidden ? 'ghost' : '') + '" data-id="' + c.id + '" data-act="' + (c.hidden ? 'restore' : 'delete') + '">' +
                         (c.hidden ? 'Restore' : 'Remove') + '</button></li>';
                 }).join('');
@@ -72,6 +76,7 @@
     list.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-id]'); if (!b) return;
         var data = { action: b.getAttribute('data-act'), post: post(), id: b.getAttribute('data-id') };
+        if (b.getAttribute('data-rid')) data.rid = b.getAttribute('data-rid');
         fetch('/api/engage', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': keyIn.value },
             body: JSON.stringify(data) })
             .then(function (r) { return r.json(); }).then(function (j) { if (j.error) msg.textContent = j.error; load(); });

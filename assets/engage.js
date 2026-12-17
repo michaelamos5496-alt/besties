@@ -1,6 +1,7 @@
 /* Besties hearts + comments. Add <div class="eg" data-post="some-id" hidden></div> anywhere to show it.
- * Admin mode: open any page with #admin at the end of the address (or log in on admin-comments.html) and enter the admin key.
- * A Reply link then shows under every comment on this device, Instagram-style. Replies show as "Besties" with a pink tick. */
+ * Anyone can reply to a comment (Reply link under each comment), Instagram-style.
+ * Admin mode (optional): open any page with #admin at the end of the address (or log in on admin-comments.html) and enter the admin key.
+ * The admin then replies and comments as "Besties" with a pink tick, and gets Delete links. */
 (function () {
     var API = '/api/engage';
     var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
@@ -69,12 +70,15 @@
             list.innerHTML = shown.map(function (c) {
                 var who = c.official ? '<b class="eg-official">Besties' + TICK + '</b>' : '<b>' + esc(c.name) + '</b>';
                 var actions = '<span class="eg-time">' + ago(c.ts) + '</span>' +
-                    (state.admin && !c.official ? '<button type="button" class="eg-act eg-reply-btn" data-id="' + c.id + '">Reply</button>' : '') +
+                    '<button type="button" class="eg-act eg-reply-btn" data-id="' + c.id + '">Reply</button>' +
                     (c.official ? '' : '<button type="button" class="eg-act eg-report" data-id="' + c.id + '" aria-label="Report comment by ' + esc(c.name) + '">Report</button>') +
                     (state.admin ? '<button type="button" class="eg-act eg-del" data-id="' + c.id + '">Delete</button>' : '');
                 var reps = (c.replies || []).map(function (r) {
-                    return '<li class="eg-rep"><p><b class="eg-official">Besties' + TICK + '</b>' + esc(r.text) + '</p>' +
+                    var rwho = r.official ? '<b class="eg-official">Besties' + TICK + '</b>' : '<b>' + esc(r.name) + '</b>';
+                    return '<li class="eg-rep"><p>' + rwho + esc(r.text) + '</p>' +
                         '<div class="eg-acts"><span class="eg-time">' + ago(r.ts) + '</span>' +
+                        '<button type="button" class="eg-act eg-reply-btn" data-id="' + c.id + '" data-to="' + esc(r.name || 'Besties') + '">Reply</button>' +
+                        (r.official ? '' : '<button type="button" class="eg-act eg-report" data-id="' + c.id + '" data-rid="' + r.id + '" aria-label="Report reply by ' + esc(r.name) + '">Report</button>') +
                         (state.admin ? '<button type="button" class="eg-act eg-unreply" data-id="' + c.id + '" data-rid="' + r.id + '">Delete</button>' : '') +
                         '</div></li>';
                 }).join('');
@@ -93,10 +97,10 @@
                 var lo = document.createElement('button'); lo.type = 'button'; lo.className = 'eg-act eg-logout'; lo.textContent = 'Sign out';
                 note.appendChild(document.createTextNode(' ')); note.appendChild(lo);
             }
-            var rt = state.replyTo && find(state.replyTo);
+            var rt = state.replyTo && find(state.replyTo), rtName = rt ? (state.replyName || rt.name) : '';
             replying.hidden = !rt;
-            if (rt) replying.querySelector('span').textContent = 'Replying to ' + rt.name;
-            textIn.placeholder = rt ? 'Reply to ' + rt.name + '…' : (state.admin ? 'Comment as Besties…' : 'Add a comment…');
+            if (rt) replying.querySelector('span').textContent = 'Replying to ' + rtName;
+            textIn.placeholder = rt ? 'Reply to ' + rtName + '…' : (state.admin ? 'Comment as Besties…' : 'Add a comment…');
             textIn.maxLength = state.admin ? 500 : 280;
             check();
         }
@@ -111,7 +115,7 @@
         });
         box.querySelector('.eg-cbtn').addEventListener('click', function () { (state.admin || nameIn.value ? textIn : nameIn).focus(); });
         more.addEventListener('click', function () { state.open = !state.open; render(); });
-        replying.querySelector('.eg-cancel').addEventListener('click', function () { state.replyTo = null; render(); textIn.focus(); });
+        replying.querySelector('.eg-cancel').addEventListener('click', function () { state.replyTo = null; state.replyName = ''; render(); textIn.focus(); });
         note.addEventListener('click', function (e) {
             if (!e.target.closest('.eg-logout')) return;
             adminKey = ''; try { localStorage.removeItem('egAdmin'); } catch (e2) {}
@@ -120,10 +124,13 @@
         list.addEventListener('click', function (e) {
             var b = e.target.closest('.eg-act'); if (!b) return;
             var id = b.getAttribute('data-id');
-            if (b.classList.contains('eg-reply-btn')) { state.replyTo = id; render(); textIn.focus(); return; }
+            if (b.classList.contains('eg-reply-btn')) {
+                state.replyTo = id; state.replyName = b.getAttribute('data-to') || ''; render();
+                (state.admin || nameIn.value.trim() ? textIn : nameIn).focus(); return;
+            }
             if (b.classList.contains('eg-report')) {
-                if (!confirm('Report this comment as unkind or unsafe?')) return;
-                call('POST', { action: 'report', post: post, id: id }).then(function () { b.textContent = 'Reported'; b.disabled = true; });
+                if (!confirm('Report this as unkind or unsafe?')) return;
+                call('POST', { action: 'report', post: post, id: id, rid: b.getAttribute('data-rid') || undefined }).then(function () { b.textContent = 'Reported'; b.disabled = true; });
                 return;
             }
             if (b.classList.contains('eg-del')) {
@@ -144,11 +151,11 @@
             e.preventDefault(); if (postBtn.disabled) return;
             msg.textContent = ''; postBtn.disabled = true;
             var text = textIn.value.trim(), req;
-            if (state.admin && state.replyTo) req = call('POST', { action: 'reply', post: post, id: state.replyTo, text: text });
+            if (state.replyTo) req = call('POST', { action: 'reply', post: post, id: state.replyTo, name: nameIn.value.trim(), text: text });
             else if (state.admin) req = call('POST', { action: 'comment', official: true, post: post, text: text });
             else req = call('POST', { action: 'comment', post: post, name: nameIn.value.trim(), text: text });
             req.then(function (r) {
-                if (r.replies) { var c = find(state.replyTo); if (c) c.replies = r.replies; state.replyTo = null; }
+                if (r.replies) { var c = find(state.replyTo); if (c) c.replies = r.replies; state.replyTo = null; state.replyName = ''; }
                 else { state.comments.push(r.comment); state.open = state.open || state.comments.length > 2; }
                 textIn.value = '';
                 if (!state.admin) { try { localStorage.setItem('egName', nameIn.value.trim()); } catch (e2) {} }
