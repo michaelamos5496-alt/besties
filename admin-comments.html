@@ -22,9 +22,6 @@
         li.off { opacity: 0.5; }
         li p { margin: 0; flex: 1; word-break: break-word; }
         li small { color: #9a9aac; display: block; margin-top: 4px; }
-        li .reply { display: flex; gap: 8px; margin-top: 10px; }
-        li .reply input { min-width: 0; padding: 8px 10px; font-size: 0.9rem; }
-        li .reply button { padding: 8px 12px; font-size: 0.85rem; }
         li .said { margin-top: 8px; padding-left: 10px; border-left: 2px solid #ffd1e1; font-size: 0.92rem; }
         .msg { margin-top: 12px; font-weight: 600; color: #d6336c; }
     </style>
@@ -32,7 +29,7 @@
 <body>
 <main>
     <h1>Comments admin</h1>
-    <p class="sub">Reply to comments as Besties (your reply shows under the comment with a pink tick), or remove any comment from the website. Hidden comments (removed, or reported by 3 people) are faded and can be restored.</p>
+    <p class="sub">To reply to comments, enter your admin key here once, then open the post on the website: a Reply link shows under every comment (only on your device). Use this page to remove comments. Hidden comments (removed, or reported by 3 people) are faded and can be restored.</p>
     <div class="row">
         <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" aria-label="Admin key">
     </div>
@@ -51,11 +48,11 @@
 <script>
 (function () {
     var keyIn = document.getElementById('key'), list = document.getElementById('list'), msg = document.getElementById('msg');
-    try { keyIn.value = sessionStorage.getItem('egAdmin') || ''; } catch (e) {}
+    try { keyIn.value = localStorage.getItem('egAdmin') || ''; } catch (e) {}
     function post() { return document.getElementById('custom').value.trim() || document.getElementById('post').value; }
     function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
     function load() {
-        msg.textContent = ''; try { sessionStorage.setItem('egAdmin', keyIn.value); } catch (e) {}
+        msg.textContent = ''; try { localStorage.setItem('egAdmin', keyIn.value); } catch (e) {}
         fetch('/api/engage?admin=1&post=' + encodeURIComponent(post()), { headers: { 'x-admin-key': keyIn.value } })
             .then(function (r) { return r.json(); })
             .then(function (j) {
@@ -65,9 +62,7 @@
                 list.innerHTML = j.comments.slice().reverse().map(function (c) {
                     return '<li class="' + (c.hidden ? 'off' : '') + '"><p><strong>' + esc(c.name) + '</strong> ' + esc(c.text) +
                         '<small>' + new Date(c.ts).toLocaleString() + (c.hidden ? ' · hidden' : '') + '</small>' +
-                        (c.reply ? '<span class="said" style="display:block"><strong>Besties:</strong> ' + esc(c.reply.text) + '</span>' : '') +
-                        '<span class="reply"><input maxlength="500" placeholder="' + (c.reply ? 'Edit your reply (empty + Save removes it)' : 'Reply as Besties…') + '" aria-label="Reply to ' + esc(c.name) + '" value="' + (c.reply ? esc(c.reply.text).replace(/"/g, '&quot;') : '') + '">' +
-                        '<button type="button" data-id="' + c.id + '" data-act="reply">' + (c.reply ? 'Save' : 'Reply') + '</button></span></p>' +
+                        (c.replies || []).map(function (r) { return '<span class="said" style="display:block"><strong>Besties:</strong> ' + esc(r.text) + '</span>'; }).join('') + '</p>' +
                         '<button type="button" class="' + (c.hidden ? 'ghost' : '') + '" data-id="' + c.id + '" data-act="' + (c.hidden ? 'restore' : 'delete') + '">' +
                         (c.hidden ? 'Restore' : 'Remove') + '</button></li>';
                 }).join('');
@@ -76,8 +71,7 @@
     document.getElementById('load').addEventListener('click', load);
     list.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-id]'); if (!b) return;
-        var act = b.getAttribute('data-act'), data = { action: act, post: post(), id: b.getAttribute('data-id') };
-        if (act === 'reply') data.text = b.parentNode.querySelector('input').value.trim();
+        var data = { action: b.getAttribute('data-act'), post: post(), id: b.getAttribute('data-id') };
         fetch('/api/engage', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': keyIn.value },
             body: JSON.stringify(data) })
             .then(function (r) { return r.json(); }).then(function (j) { if (j.error) msg.textContent = j.error; load(); });
