@@ -4,6 +4,8 @@
     var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
     var BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>';
 
+    var TICK = '<svg class="eg-tick" viewBox="0 0 24 24" role="img" aria-label="official"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>';
+
     function ago(ts) {
         var s = Math.max(1, Math.round((Date.now() - ts) / 1000));
         if (s < 60) return 'now';
@@ -52,7 +54,8 @@
             var shown = state.open ? state.comments.slice().reverse() : state.comments.slice(-2).reverse();
             list.innerHTML = shown.map(function (c) {
                 return '<li><p><b>' + esc(c.name) + '</b>' + esc(c.text) + '<span class="eg-time">' + ago(c.ts) + '</span></p>' +
-                    '<button type="button" class="eg-report" data-id="' + c.id + '" aria-label="Report comment by ' + esc(c.name) + '">Report</button></li>';
+                    '<button type="button" class="eg-report" data-id="' + c.id + '" aria-label="Report comment by ' + esc(c.name) + '">Report</button>' +
+                    (c.reply ? '<p class="eg-reply"><b>Besties' + TICK + '</b>' + esc(c.reply.text) + '<span class="eg-time">' + ago(c.reply.ts) + '</span></p>' : '') + '</li>';
             }).join('');
             var hiddenCount = state.comments.length - shown.length;
             more.hidden = state.comments.length <= 2;
