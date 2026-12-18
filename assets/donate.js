@@ -15,6 +15,8 @@
     var ITEMS_URL = WA + encodeURIComponent('Hi Besties! I\'d like to donate items to A Besties Christmas - The Gift of Giving for the children at House of Mercy.');
     var CASH_WA_URL = WA + encodeURIComponent('Hi Besties! I\'d like to send a cash donation to A Besties Christmas - The Gift of Giving for the children at House of Mercy.');
     var AMOUNTS = [50, 100, 200, 500];
+    var GOAL = Math.max(0, Number(CFG.cashGoal) || 0);
+    var RAISED = Math.max(0, Number(CFG.cashRaised) || 0);
 
     var ITEMS = [
         ['🥫', 'Groceries', 'Rice, oil, cereal, canned food, drinks'],
@@ -66,6 +68,12 @@
         '.dn-test { display: inline-block; margin: 0 0 1rem; padding: 4px 10px; border-radius: 999px; background: #fff4d6; color: #8a5a00; font-size: 0.75rem; font-weight: 700; }' +
         '.dn-thanks .dn-big { font-size: 3rem; line-height: 1; margin: 0 0 0.5rem; }' +
         '.dn-ref { display: inline-block; margin: 0 0 1.25rem; padding: 6px 12px; border-radius: 8px; background: #f4effa; color: #5b3a78; font-size: 0.82rem; font-weight: 700; word-break: break-all; }' +
+        '.dn-goal { margin: 0 0 1.25rem; padding: 0.9rem 1rem; border-radius: 14px; background: #fff5f9; text-align: left; }' +
+        '.dn-goal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 0.85rem; color: #666; }' +
+        '.dn-goal-top strong { color: #2d3561; font-size: 1.05rem; }' +
+        '.dn-goal-bar { height: 10px; border-radius: 999px; background: #f0e3ec; overflow: hidden; }' +
+        '.dn-goal-fill { height: 100%; min-width: 4px; border-radius: inherit; background: linear-gradient(90deg, var(--besties-purple, #9B59B6), var(--besties-pink, #FF6B9D)); }' +
+        '.dn-body p.dn-goal-sub { margin: 8px 0 0 !important; font-size: 0.8rem !important; color: #888 !important; }' +
         '@media (max-width: 400px) { .dn-amts { grid-template-columns: repeat(2, 1fr); } }' +
         /* sign-up */
         '.su-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 1.25rem; padding: 0; list-style: none; }' +
@@ -75,7 +83,19 @@
         '.su-give p { margin: 0 0 0.6rem; color: #555; font-size: 0.9rem; line-height: 1.6; }' +
         '.su-give button { border: 0; background: none; padding: 0; color: var(--besties-pink, #FF6B9D); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: underline; }';
 
-    var cashPanel = PAY_READY
+    function cedis(n) { return 'GH&#8373;' + Math.round(n).toLocaleString('en-GB'); }
+    var goalBox = !GOAL ? '' : (function () {
+        var pct = Math.min(100, Math.round(RAISED / GOAL * 100));
+        return '<div class="dn-goal">' +
+            '<div class="dn-goal-top"><span><strong>' + cedis(RAISED) + '</strong> raised</span><span>Goal: ' + cedis(GOAL) + '</span></div>' +
+            '<div class="dn-goal-bar" role="progressbar" aria-label="Cash raised towards the goal" aria-valuemin="0" aria-valuemax="' + GOAL + '" aria-valuenow="' + RAISED + '" aria-valuetext="' + Math.round(RAISED) + ' of ' + GOAL + ' cedis raised"><div class="dn-goal-fill" style="width:' + pct + '%"></div></div>' +
+            '<p class="dn-goal-sub">' + (RAISED <= 0 ? 'Nothing raised yet. Be the first to give! 💝'
+                : RAISED >= GOAL ? 'Goal reached! Thank you. Every extra cedi still helps. 🎉'
+                : pct + '% of the way there. ' + cedis(GOAL - RAISED) + ' to go.') + '</p>' +
+        '</div>';
+    })();
+
+    var cashPanel = goalBox + (PAY_READY
         ? '<p>Give any amount and we&rsquo;ll use it to buy what the children need most.</p>' +
           (TEST_MODE ? '<span class="dn-test">Test mode: no real money is charged</span>' : '') +
           '<div class="dn-amts" role="group" aria-label="Choose an amount">' + AMOUNTS.map(function (a) {
@@ -89,9 +109,9 @@
           '</div>' +
           '<p class="dn-err" role="alert"></p>' +
           '<div class="dn-btns"><button type="button" class="dn-pay">Donate GH&#8373;100</button></div>' +
-          '<p class="dn-note">🔒 Secure payment by Paystack: card or mobile money.</p>'
+          '<p class="dn-note">🔒 Secure payment by Paystack: card or mobile money.<br>The payment will show as <strong>CART2CHAT</strong>, our payment account.</p>'
         : '<p>Online cash donations are opening soon. For now, message us on WhatsApp and we&rsquo;ll share how to send cash.</p>' +
-          '<div class="dn-btns"><a class="dn-wa" href="' + CASH_WA_URL + '" target="_blank" rel="noopener">Send cash via WhatsApp</a></div>';
+          '<div class="dn-btns"><a class="dn-wa" href="' + CASH_WA_URL + '" target="_blank" rel="noopener">Send cash via WhatsApp</a></div>');
 
     var dialogs = {};
     var closeBtn = '<button type="button" class="dn-close" aria-label="Close" data-dn-close>&times;</button>';
@@ -118,6 +138,7 @@
               '<h2 class="dn-thanks-title">Thank you!</h2>' +
               '<p>Your donation has gone through. It will help make Christmas special for the children at <strong>House of Mercy</strong>.</p>' +
               '<span class="dn-ref"></span>' +
+              '<p class="dn-note" style="margin: -0.5rem 0 1.25rem !important;">On your receipt or statement it will appear as <strong>CART2CHAT</strong>.</p>' +
               '<div class="dn-btns"><button type="button" class="dn-later" data-dn-close>Close</button></div>' +
             '</div>',
         signup: '<div class="dn-body">' +
