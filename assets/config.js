@@ -1,6 +1,6 @@
 window.BESTIES_CONFIG = {
     // Paystack PUBLIC key (pk_test_... or pk_live_...). Never put a secret key (sk_...) in this file.
-    paystackKey: 'pk_test_1f6cb2548ebb782d1f25333b05ad287bb997adb2',
+    paystackKey: 'pk_live_0efe5fbbcd703b948a77b111fc2783af5d886404',
     whatsapp: '233248051774',
     // How shop orders are placed: 'whatsapp' sends the cart to WhatsApp for confirmation.
     // Set to 'paystack' (with a pk_live_ key above) to take card / mobile money payments online instead.
