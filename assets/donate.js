@@ -84,16 +84,31 @@
         '.su-give button { border: 0; background: none; padding: 0; color: var(--besties-pink, #FF6B9D); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: underline; }';
 
     function cedis(n) { return 'GH&#8373;' + Math.round(n).toLocaleString('en-GB'); }
-    var goalBox = !GOAL ? '' : (function () {
-        var pct = Math.min(100, Math.round(RAISED / GOAL * 100));
-        return '<div class="dn-goal">' +
-            '<div class="dn-goal-top"><span><strong>' + cedis(RAISED) + '</strong> raised</span><span>Goal: ' + cedis(GOAL) + '</span></div>' +
-            '<div class="dn-goal-bar" role="progressbar" aria-label="Cash raised towards the goal" aria-valuemin="0" aria-valuemax="' + GOAL + '" aria-valuenow="' + RAISED + '" aria-valuetext="' + Math.round(RAISED) + ' of ' + GOAL + ' cedis raised"><div class="dn-goal-fill" style="width:' + pct + '%"></div></div>' +
-            '<p class="dn-goal-sub">' + (RAISED <= 0 ? 'Nothing raised yet. Be the first to give! 💝'
-                : RAISED >= GOAL ? 'Goal reached! Thank you. Every extra cedi still helps. 🎉'
-                : pct + '% of the way there. ' + cedis(GOAL - RAISED) + ' to go.') + '</p>' +
-        '</div>';
-    })();
+    // The bar shows online Paystack donations (counted by /api/raised) plus
+    // CFG.cashRaised, any cash given by hand that you add in config.js.
+    var online = 0;
+    function goalInner() {
+        var total = RAISED + online;
+        var pct = Math.min(100, Math.round(total / GOAL * 100));
+        return '<div class="dn-goal-top"><span><strong>' + cedis(total) + '</strong> raised</span><span>Goal: ' + cedis(GOAL) + '</span></div>' +
+            '<div class="dn-goal-bar" role="progressbar" aria-label="Cash raised towards the goal" aria-valuemin="0" aria-valuemax="' + GOAL + '" aria-valuenow="' + Math.round(total) + '" aria-valuetext="' + Math.round(total) + ' of ' + GOAL + ' cedis raised"><div class="dn-goal-fill" style="width:' + pct + '%"></div></div>' +
+            '<p class="dn-goal-sub">' + (total <= 0 ? 'Nothing raised yet. Be the first to give! 💝'
+                : total >= GOAL ? 'Goal reached! Thank you. Every extra cedi still helps. 🎉'
+                : pct + '% of the way there. ' + cedis(GOAL - total) + ' to go.') + '</p>';
+    }
+    var goalBox = GOAL ? '<div class="dn-goal">' + goalInner() + '</div>' : '';
+    function drawGoal() {
+        var box = GOAL && dialogs.donate && dialogs.donate.querySelector('.dn-goal');
+        if (box) box.innerHTML = goalInner();
+    }
+    var lastFetch = 0;
+    function refreshRaised() {
+        if (!GOAL || !window.fetch || Date.now() - lastFetch < 30000) return;
+        lastFetch = Date.now();
+        fetch('/api/raised').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+            if (j && typeof j.raised === 'number' && j.raised >= online) { online = j.raised; drawGoal(); }
+        }).catch(function () {});
+    }
 
     var cashPanel = goalBox + (PAY_READY
         ? '<p>Give any amount and we&rsquo;ll use it to buy what the children need most.</p>' +
@@ -258,6 +273,8 @@
                     },
                     onSuccess: function (tx) {
                         reset();
+                        // Count it straight away; the server total catches up within a minute.
+                        online += a; drawGoal(); lastFetch = Date.now();
                         d.querySelector('.dn-main').hidden = true;
                         d.querySelector('.dn-thanks').hidden = false;
                         d.querySelector('.dn-thanks-title').textContent = 'Thank you, ' + parts[0] + '!';
@@ -318,6 +335,7 @@
         }
         d.showModal();
         if (kind === 'donate' && PAY_READY) loadPaystack().catch(function () {});
+        if (kind === 'donate') refreshRaised();
     }
 
     document.addEventListener('click', function (e) {
