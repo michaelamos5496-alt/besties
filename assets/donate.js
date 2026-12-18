@@ -344,4 +344,18 @@
         e.preventDefault();
         open(a.hasAttribute('data-donate') ? 'donate' : 'signup', a.href);
     });
+
+    // Shareable link: any page with this script opens the donate box when its address ends in #donate
+    // (bestiesafrica.com/donate redirects to one). The #donate is removed again when the box closes.
+    function fromHash() {
+        if (location.hash.toLowerCase() !== '#donate') return;
+        var d = get('donate');
+        if (d.open) return;
+        open('donate');
+        d.addEventListener('close', function () {
+            if (location.hash.toLowerCase() === '#donate' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+        }, { once: true });
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
 })();

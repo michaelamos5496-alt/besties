@@ -1,8 +1,20 @@
 {
   "redirects": [
-    { "source": "/mentorship", "destination": "/events.html#mentorship-class", "permanent": false }
+    {
+      "source": "/mentorship",
+      "destination": "/events.html#mentorship-class",
+      "permanent": false
+    },
+    {
+      "source": "/donate",
+      "destination": "/news-gift-of-giving.html#donate",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/creators-awards-2026", "destination": "/creators-awards-2026.html" }
+    {
+      "source": "/creators-awards-2026",
+      "destination": "/creators-awards-2026.html"
+    }
   ]
 }
