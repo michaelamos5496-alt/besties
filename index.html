@@ -35,7 +35,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Childlike&display=swap">
     <link rel="preload" as="image" href="assets/hero-christmas-photo-mobile.webp" media="(max-width: 599px), (max-width: 899px) and (orientation: portrait)" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/hero-christmas-photo.webp" media="(min-width: 900px), (min-width: 600px) and (orientation: landscape)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/hero-christmas-photo.webp" media="(min-width: 900px) and (max-width: 1499px), (min-width: 600px) and (max-width: 899px) and (orientation: landscape)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/hero-christmas-photo-wide.webp" media="(min-width: 1500px)" fetchpriority="high">
     <link rel="stylesheet" href="assets/swipe.css">
     <script src="assets/config.js"></script>
     <style>
@@ -2079,6 +2080,23 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     .hero .hero-image-bottom { --pw: max(150vh, min(100vw, 200vh)); position: absolute; z-index: 1; top: 0; bottom: 0; left: auto; right: calc(var(--pw) * -0.24); width: var(--pw); max-width: none; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.4) 16%, #000 34%); mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.4) 16%, #000 34%); }
     .hero .hero-image-bottom img { object-position: 50% 73%; }
 }
+/* wide displays: the scene fills the whole width and the logo and countdown scale up */
+@media (min-width: 1500px) {
+    .hero { padding-left: calc(24vw - 340px); }
+    .hero .hero-logo, .hero .hero-content { width: 680px; max-width: none; }
+    .hero .hero-logo { height: clamp(170px, 28vh, 380px); }
+    .hero .hero-subtitle { font-size: clamp(1.3rem, 1.25vw, 2rem); }
+    .hero .hero-countdown-pill { width: clamp(480px, 25vw, 620px); padding: 24px 26px 26px; }
+    .hero .hero-countdown-label { font-size: clamp(1.3rem, 1.1vw, 1.7rem); }
+    .hero .hero-countdown-label span { font-size: 0.8em; }
+    .hero .cd-hero b { font-size: clamp(2.4rem, 2.2vw, 3.4rem); }
+    .hero .cd-hero span { font-size: clamp(0.78rem, 0.65vw, 1rem); }
+    .hero .hero-cta-btn { font-size: clamp(1.1rem, 0.85vw, 1.35rem); }
+    .hero .hero-image-bottom { right: 0; width: min(100vw, 240vh); -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0.45) 26%, #000 50%); mask-image: linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0.45) 26%, #000 50%); }
+}
+@media (min-width: 1500px) and (min-aspect-ratio: 12/5) {
+    .hero .hero-image-bottom { -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.45) 26%, #000 50%); mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.45) 26%, #000 50%); }
+}
 /* ===== Festive frosted top bar (Dec 2026, designed from a Higgsfield board) ===== */
 .navbar { top: 0; left: 0; right: 0; transform: none; max-width: none; padding: 12px 16px 0; pointer-events: none; transition: transform 0.35s ease; }
 .navbar.hidden { transform: translateY(-150%); }
@@ -2274,6 +2292,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         </div>
         <div class="hero-image-bottom">
             <picture>
+                <source media="(min-width: 1500px)" srcset="assets/hero-christmas-photo-wide.webp" width="2560" height="1611">
                 <source media="(max-width: 599px), (max-width: 899px) and (orientation: portrait)" srcset="assets/hero-christmas-photo-mobile.webp" width="1500" height="1057">
                 <img src="assets/hero-christmas-photo.webp" width="2200" height="1467" alt="Four Besties in Christmas jumpers laughing together by the fireplace" class="besties-characters">
             </picture>
