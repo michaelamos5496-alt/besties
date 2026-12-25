@@ -2075,21 +2075,8 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     .hero .hero-logo { object-fit: contain; height: clamp(120px, 24vh, 210px); margin-bottom: 1.4rem; transform: none; inset: auto; }
     .hero .hero-content { text-align: center; }
     .hero .hero-subtitle { font-size: clamp(0.95rem, 1.35vw, 1.3rem); letter-spacing: 0.16em; }
-    .hero .hero-image-bottom { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(54%, 84vh); max-width: none; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.5) 10%, #000 26%); mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.5) 10%, #000 26%); }
+    .hero .hero-image-bottom { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(54%, 92vh); max-width: none; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.5) 10%, #000 26%); mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.5) 10%, #000 26%); }
     .hero .hero-image-bottom img { object-position: 50% 62%; }
-}
-/* wide screens: logo/countdown and photo sit together in the middle over a blurred view of the set */
-@media (min-width: 1200px) {
-    .hero { background: linear-gradient(rgba(4, 33, 27, 0.62), rgba(4, 33, 27, 0.62)), #04211b url("assets/hero-christmas-backdrop.webp") center / cover no-repeat; padding-left: max(3vw, calc(50vw - 660px)); }
-    .hero .hero-logo { height: clamp(130px, 27vh, 300px); }
-    .hero .hero-countdown-pill { width: min(480px, 100%); padding: 22px 24px 24px; }
-    .hero .hero-countdown-label { font-size: 1.25rem; }
-    .hero .hero-countdown-label span { font-size: 1rem; }
-    .hero .cd-hero b { font-size: 2.3rem; }
-    .hero .cd-hero span { font-size: 0.75rem; }
-}
-@media (min-width: 1500px) {
-    .hero .hero-image-bottom { left: calc(50% - 40px); right: auto; width: min(50vw, 84vh); -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
 }
 /* ===== Festive frosted top bar (Dec 2026, designed from a Higgsfield board) ===== */
 .navbar { top: 0; left: 0; right: 0; transform: none; max-width: none; padding: 12px 16px 0; pointer-events: none; transition: transform 0.35s ease; }
