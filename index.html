@@ -1644,10 +1644,10 @@ p {
 /* What's Happening slider: swipe on phones, snap-scroll + arrows + dots on desktop */
 .happening-arrow { display: none; }
 @media (min-width: 769px) {
-    .happening-slider { position: relative; max-width: none; margin: 0; }
+    .happening-slider { position: relative; max-width: 1248px; margin: 0 auto; }
     .happening-wrap {
-        display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-        -webkit-overflow-scrolling: touch; padding: 16px 0 34px;
+        display: flex; gap: 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; padding: 16px 24px 34px; /* side padding leaves room for the card shadow */
     }
     .happening-wrap::-webkit-scrollbar { display: none; }
     .happening-wrap > .happening-card { flex: 0 0 100%; width: 100%; box-sizing: border-box; scroll-snap-align: center; scroll-snap-stop: always; margin: 0 !important; }
@@ -1660,8 +1660,8 @@ p {
     .happening-arrow:hover { background: var(--besties-pink); color: #fff; }
     .happening-arrow:focus-visible { outline: 3px solid var(--besties-pink); outline-offset: 3px; }
     .happening-arrow[disabled] { opacity: .35; cursor: default; pointer-events: none; }
-    .happening-prev { left: 12px; }
-    .happening-next { right: 12px; }
+    .happening-prev { left: 40px; }
+    .happening-next { right: 40px; }
     .happening-wrap + .swipe-dots { display: flex; justify-content: center; gap: 8px; margin-top: .2rem; }
     .happening-wrap + .swipe-dots span { width: 8px; height: 8px; border-radius: 50%; background: #f5c2d6; transition: all .2s; }
     .happening-wrap + .swipe-dots span.active { background: #FF6B9D; width: 22px; border-radius: 8px; }
@@ -1760,9 +1760,10 @@ p {
 @media (max-width: 600px) { .footer-links { gap: 0.6rem 1.4rem; } .footer-wordmark { font-size: 1.9rem; } }
 
 @media (min-width: 769px) {
-    .happening-card { max-width: none !important; text-align: center; flex-wrap: nowrap !important; justify-content: center; gap: 4rem !important; padding: 1.5rem 6rem !important; }
+    .happening-card { max-width: none !important; text-align: center; flex-wrap: nowrap !important; justify-content: center; gap: clamp(2rem, 4vw, 4rem) !important; padding: 2rem clamp(4.5rem, 8vw, 6rem) !important; }
+    .happening-card > div:first-child { flex: 0 0 clamp(200px, 25vw, 280px) !important; margin: 0 !important; }
     .happening-card > img { max-height: 340px; width: auto !important; max-width: 260px !important; flex: 0 0 auto !important; object-fit: contain; margin: 0 !important; }
-    .happening-text { flex: 1 1 auto !important; max-width: 640px; }
+    .happening-text { flex: 1 1 0 !important; min-width: 0; max-width: 560px; }
     .happening-text { text-align: center; }
     .happening-text .cd { justify-content: center; }
 }
@@ -2892,7 +2893,7 @@ if (navbar) {
     var wrap = document.getElementById('happeningWrap');
     if (!wrap) return;
     var prev = document.querySelector('.happening-prev'), next = document.querySelector('.happening-next');
-    function step(dir) { wrap.scrollBy({ left: dir * (wrap.clientWidth + 24), behavior: "smooth" }); }
+    function step(dir) { wrap.scrollBy({ left: dir * wrap.clientWidth, behavior: "smooth" }); }
     function sync() {
         var max = wrap.scrollWidth - wrap.clientWidth - 2;
         prev.disabled = wrap.scrollLeft <= 2;
