@@ -83,7 +83,7 @@
                 '<div class="cl-back"></div>' +
                 '<div class="cl-slot"><div class="cl-card" tabindex="-1">' +
                     '<div class="cl-flip">' +
-                        '<div class="cl-face"><img src="assets/christmas-letter-photo.webp" width="900" height="1099" alt="Four Besties in Christmas jumpers laughing together by the fireplace"><span class="cl-tip" aria-hidden="true">↻ Tap to flip</span></div>' +
+                        '<div class="cl-face"><img src="assets/christmas-letter-photo.webp" width="900" height="1099" alt="Four Besties in Christmas jumpers and tinsel, smiling by the fireplace"><span class="cl-tip" aria-hidden="true">↻ Tap to flip</span></div>' +
                         '<div class="cl-face cl-words"><h2></h2><span class="cl-tip" aria-hidden="true">↻ Tap to flip</span></div>' +
                     '</div>' +
                     '<button type="button" class="cl-turn" aria-label="Turn the card over"></button>' +
