@@ -34,8 +34,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Childlike&display=swap">
-    <link rel="preload" as="image" href="assets/hero-christmas-photo-mobile.webp" media="(max-width: 899px)" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/hero-christmas-photo.webp" media="(min-width: 900px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/hero-christmas-photo-mobile.webp" media="(max-width: 599px), (max-width: 899px) and (orientation: portrait)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/hero-christmas-photo.webp" media="(min-width: 900px), (min-width: 600px) and (orientation: landscape)" fetchpriority="high">
     <link rel="stylesheet" href="assets/swipe.css">
     <script src="assets/config.js"></script>
     <style>
@@ -2050,12 +2050,26 @@ html.splash-on, html.splash-on body { overflow: hidden; }
 .hero .hero-image-bottom { padding: 0; }
 .hero .hero-image-bottom picture { display: block; height: 100%; }
 .hero .hero-image-bottom img { display: block; width: 100%; max-width: none; height: 100%; margin: 0; object-fit: cover; filter: none; }
-@media (max-width: 899px) {
-    .hero .hero-image-bottom { align-self: center; flex: none; width: 100vw; max-width: none; margin: auto 0 0; -webkit-mask-image: linear-gradient(transparent, #000 17%); mask-image: linear-gradient(transparent, #000 17%); }
-    .hero .hero-image-bottom img { height: auto; }
+/* phones and upright tablets: everything fits one screen; the photo takes the space that is left */
+@media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
+    .hero { height: 100vh; height: 100svh; min-height: 540px; padding: 84px 16px 0; overflow: hidden; }
+    .hero .hero-logo { flex: none; width: auto; height: clamp(64px, 12svh, 130px); margin: 0 auto 6px; }
+    .hero .hero-content { position: relative; z-index: 2; flex: none; width: 100%; padding: 0; margin: 0; }
+    .hero .hero-subtitle { margin: 0 0 10px; font-size: clamp(0.78rem, 2.6vw, 1.1rem); }
+    .hero .hero-countdown-pill { gap: 8px; width: min(360px, 100%); margin-bottom: 12px; padding: 10px 12px 12px; border-radius: 18px; }
+    .hero .hero-countdown-label { font-size: 0.95rem; }
+    .hero .hero-countdown-label span { margin-top: 0; font-size: 0.8rem; }
+    .hero .cd.cd-hero { gap: 6px; }
+    .hero .cd-hero div { padding: 6px 2px 5px; border-radius: 10px; }
+    .hero .cd-hero b { font-size: 1.4rem; }
+    .hero .cd-hero span { margin-top: 0; font-size: 0.62rem; }
+    .hero .hero-ctas { flex-flow: row nowrap; justify-content: center; gap: 8px; width: 100%; margin: 0; }
+    .hero .hero-cta-btn { width: auto; min-height: 44px; margin: 0; padding: 8px clamp(12px, 4vw, 26px); font-size: clamp(0.76rem, 3.3vw, 0.95rem); white-space: nowrap; }
+    .hero .hero-image-bottom { position: relative; z-index: 1; flex: 1 1 0; min-height: 0; width: 100vw; max-width: none; margin: 8px 0 0; overflow: visible; }
+    /* the extra 20% is curtain, which fades out behind the buttons */
+    .hero .hero-image-bottom img { position: absolute; bottom: 0; left: -100%; right: -100%; width: auto; height: 120%; margin: 0 auto; -webkit-mask: linear-gradient(transparent, #000 17%), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 17%) intersect, linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 }
-@media (min-width: 600px) and (max-width: 899px) { .hero .hero-image-bottom img { aspect-ratio: 1 / 1.15; object-position: 50% 0; } }
-@media (min-width: 900px) {
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
     .hero { position: relative; align-items: flex-start; justify-content: center; padding-left: max(3vw, calc(50vw - 660px)); padding-bottom: 24px; }
     .hero .hero-logo, .hero .hero-content { position: relative; z-index: 2; width: 42vw; max-width: 560px; margin-left: 0; margin-right: 0; flex: none; }
     .hero .hero-logo { object-fit: contain; height: clamp(120px, 24vh, 210px); margin-bottom: 1.4rem; transform: none; inset: auto; }
@@ -2259,7 +2273,7 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         </div>
         <div class="hero-image-bottom">
             <picture>
-                <source media="(max-width: 899px)" srcset="assets/hero-christmas-photo-mobile.webp" width="1000" height="1429">
+                <source media="(max-width: 599px), (max-width: 899px) and (orientation: portrait)" srcset="assets/hero-christmas-photo-mobile.webp" width="1050" height="1280">
                 <img src="assets/hero-christmas-photo.webp" width="1300" height="1820" alt="Four Besties in Christmas jumpers and tinsel, smiling by the fireplace" class="besties-characters">
             </picture>
         </div>
