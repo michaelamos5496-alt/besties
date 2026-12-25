@@ -2065,9 +2065,9 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     .hero .cd-hero span { margin-top: 0; font-size: 0.62rem; }
     .hero .hero-ctas { flex-flow: row nowrap; justify-content: center; gap: 8px; width: 100%; margin: 0; }
     .hero .hero-cta-btn { width: auto; min-height: 44px; margin: 0; padding: 8px clamp(12px, 4vw, 26px); font-size: clamp(0.76rem, 3.3vw, 0.95rem); white-space: nowrap; }
-    .hero .hero-image-bottom { position: relative; z-index: 1; flex: 1 1 0; min-height: 0; width: 100vw; max-width: none; margin: 8px 0 0; overflow: visible; }
-    /* the extra 20% is curtain, which fades out behind the buttons */
-    .hero .hero-image-bottom img { position: absolute; bottom: 0; left: -100%; right: -100%; width: auto; height: 120%; margin: 0 auto; -webkit-mask: linear-gradient(transparent, #000 17%), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 17%) intersect, linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+    .hero .hero-image-bottom { position: relative; z-index: 1; flex: 1 1 0; min-height: 0; width: 100vw; max-width: none; margin: 8px 0 0; overflow: visible; container-type: size; }
+    /* as big as fits with all four girls in view: limited by the width or by the height that is left */
+    .hero .hero-image-bottom img { position: absolute; bottom: 0; left: -100%; right: -100%; width: min(178cqw, 204cqh); height: auto; margin: 0 auto; -webkit-mask-image: linear-gradient(transparent 4%, #000 34%); mask-image: linear-gradient(transparent 4%, #000 34%); }
 }
 @media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
     .hero { position: relative; align-items: flex-start; justify-content: center; padding-left: max(3vw, calc(50vw - 660px)); padding-bottom: 24px; }
@@ -2075,8 +2075,9 @@ html.splash-on, html.splash-on body { overflow: hidden; }
     .hero .hero-logo { object-fit: contain; height: clamp(120px, 24vh, 210px); margin-bottom: 1.4rem; transform: none; inset: auto; }
     .hero .hero-content { text-align: center; }
     .hero .hero-subtitle { font-size: clamp(0.95rem, 1.35vw, 1.3rem); letter-spacing: 0.16em; }
-    .hero .hero-image-bottom { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(54%, 92vh); max-width: none; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.5) 10%, #000 26%); mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.5) 10%, #000 26%); }
-    .hero .hero-image-bottom img { object-position: 50% 62%; }
+    /* the photo is shifted right so the girls sit beside the text and the sofa side fades out behind it */
+    .hero .hero-image-bottom { --pw: max(150vh, min(100vw, 200vh)); position: absolute; z-index: 1; top: 0; bottom: 0; left: auto; right: calc(var(--pw) * -0.24); width: var(--pw); max-width: none; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.4) 16%, #000 34%); mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,0.4) 16%, #000 34%); }
+    .hero .hero-image-bottom img { object-position: 50% 73%; }
 }
 /* ===== Festive frosted top bar (Dec 2026, designed from a Higgsfield board) ===== */
 .navbar { top: 0; left: 0; right: 0; transform: none; max-width: none; padding: 12px 16px 0; pointer-events: none; transition: transform 0.35s ease; }
@@ -2273,8 +2274,8 @@ html.splash-on, html.splash-on body { overflow: hidden; }
         </div>
         <div class="hero-image-bottom">
             <picture>
-                <source media="(max-width: 599px), (max-width: 899px) and (orientation: portrait)" srcset="assets/hero-christmas-photo-mobile.webp" width="1050" height="1280">
-                <img src="assets/hero-christmas-photo.webp" width="1300" height="1820" alt="Four Besties in Christmas jumpers and tinsel, smiling by the fireplace" class="besties-characters">
+                <source media="(max-width: 599px), (max-width: 899px) and (orientation: portrait)" srcset="assets/hero-christmas-photo-mobile.webp" width="1500" height="1057">
+                <img src="assets/hero-christmas-photo.webp" width="2200" height="1467" alt="Four Besties in Christmas jumpers laughing together by the fireplace" class="besties-characters">
             </picture>
         </div>
     </section>
